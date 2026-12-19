@@ -33,7 +33,7 @@ bool _listenerRepairInProgress = false;
 DateTime? _lastListenerRepairPrompt;
 
 const MethodChannel _notificationListenerNativeChannel =
-    MethodChannel('com.budget.tracker_app/notification_listener');
+    MethodChannel('com.kashew/notification_listener');
 
 Future<bool> forceRestartNotificationListenerService() async {
   try {

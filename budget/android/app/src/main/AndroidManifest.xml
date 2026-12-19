@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.budget.tracker_app">
+    package="com.kashew">
   <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -52,14 +52,6 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
 
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="cashewapp.web.app" android:pathPrefix="/addTransaction"/>
-                <data android:scheme="https" android:host="cashewapp.web.app" android:pathPrefix="/addTransactionRoute"/>
-            </intent-filter>
-
             <!-- Specifies an Android theme to apply to this Activity as soon as
                  the Android process has started. This theme is visible to the user
                  while the Flutter UI initializes. After that, this theme continues
@@ -99,7 +91,7 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
-        <service android:label="notifications" android:name="com.budget.tracker_app.TransactionScannerService"
+        <service android:label="notifications" android:name="com.kashew.TransactionScannerService"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true"
             android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
@@ -157,7 +149,7 @@
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/daily_expense_widget" />
         </receiver>
-        <receiver android:name="com.budget.tracker_app.MonthlyIncomeWidgetProvider"
+        <receiver android:name="com.kashew.MonthlyIncomeWidgetProvider"
             android:exported="true" android:label="@string/widget_monthly_income">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -165,7 +157,7 @@
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/monthly_income_widget" />
         </receiver>
-        <receiver android:name="com.budget.tracker_app.DailyIncomeWidgetProvider"
+        <receiver android:name="com.kashew.DailyIncomeWidgetProvider"
             android:exported="true" android:label="@string/widget_daily_income">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

@@ -18,6 +18,9 @@ All credit for the original app, its design and its core functionality belongs t
 
 ## License
 
+Copyright (C) 2026 midnightkoderr (Kashew modifications)  
+Copyright (C) James Kokoska and the Cashew contributors (original work)
+
 Kashew is licensed under the [GNU General Public License v3.0](LICENSE), the same license as upstream Cashew. You are free to use, modify and redistribute it under the terms of that license, including making source code available for any distributed modified versions and keeping the original copyright notices.
 
 ## AI Disclosure

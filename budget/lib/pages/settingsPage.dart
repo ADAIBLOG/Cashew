@@ -104,7 +104,7 @@ class MoreActionsPageState extends State<MoreActionsPage> {
                   : Icons.info_rounded,
               size: 24,
             ),
-            tooltip: "about-cashew".tr(),
+            tooltip: "about-app".tr(namedArgs: {"app": "app-name".tr()}),
           ),
         ],
         listWidgets: [
@@ -146,7 +146,7 @@ class MorePages extends StatelessWidget {
                                       : Icons.info_rounded,
                                   size: 24,
                                 ),
-                                tooltip: "about-cashew".tr(),
+                                tooltip: "about-app".tr(namedArgs: {"app": "app-name".tr()}),
                               ),
                             ]
                           : null,
