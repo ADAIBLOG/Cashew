@@ -1603,6 +1603,78 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                       ),
                     ],
                   )),
+              // Refund an existing expense: opens a new refund
+              // for the same account and category, so it nets
+              // against that category's spending
+              if (widget.transaction != null &&
+                  widget.transaction!.income == false &&
+                  widget.transaction!.categoryFk != "0" &&
+                  widget.transaction!.objectiveLoanFk ==
+                      null &&
+                  widget.transaction!.type !=
+                      TransactionSpecialType.credit &&
+                  widget.transaction!.type !=
+                      TransactionSpecialType.debt)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: 22,
+                    end: 22,
+                    bottom: 8,
+                    top: 5,
+                  ),
+                  child: Button(
+                    flexibleLayout: true,
+                    icon: appStateSettings["outlinedIcons"]
+                        ? Icons.undo_outlined
+                        : Icons.undo_rounded,
+                    label: "refund".tr(),
+                    onTap: () async {
+                      // Read everything before this page is popped
+                      double? refundAmount =
+                          selectedAmount?.abs();
+                      // Dated like the purchase so it nets in that month
+                      DateTime refundDate = selectedDate;
+                      String? refundTitle = selectedTitle;
+                      TransactionCategory? refundCategory =
+                          selectedCategory;
+                      TransactionCategory?
+                          refundSubCategory =
+                          selectedSubCategory;
+                      TransactionWallet? refundWallet =
+                          getSelectedWallet(listen: false);
+                      bool result = await addTransaction();
+                      if (result) {
+                        popRoute(context);
+                        pushRoute(
+                          null,
+                          AddTransactionPage(
+                            routesToPopAfterDelete:
+                                RoutesToPopAfterDelete.One,
+                            selectedType:
+                                TransactionSpecialType
+                                    .refund,
+                            selectedIncome: true,
+                            selectedAmount: refundAmount,
+                            selectedTitle: refundTitle,
+                            selectedCategory: refundCategory,
+                            selectedSubCategory:
+                                refundSubCategory,
+                            selectedWallet: refundWallet,
+                            selectedDate: refundDate,
+                            startInitialAddTransactionSequence:
+                                false,
+                          ),
+                        );
+                      }
+                    },
+                    color: Theme.of(context)
+                        .colorScheme
+                        .secondaryContainer,
+                    textColor: Theme.of(context)
+                        .colorScheme
+                        .onSecondaryContainer,
+                  ),
+                ),
               AnimatedSizeSwitcher(
                 child: showMoreOptions == false
                     ? Padding(
