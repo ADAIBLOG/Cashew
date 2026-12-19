@@ -1,33 +1,45 @@
-<h1 align="center" style="font-size:28px; line-height:1"><b>岁计</b></h1>
+<h1 align="center" style="font-size:28px; line-height:1"><b>Kashew</b></h1>
 
-<a href="https://cashewapp.web.app/">
-  <div align="center">
-    <img alt="Icon" src="promotional/icons/icon.png" width="150px">
-  </div>
-</a>
+<div align="center">
+  <img alt="Kashew icon" src="promotional/icons/icon.png" width="150px">
+</div>
 
 <br />
 
-## 声明
+## Attribution
 
-本版本基于开源项目 [Cashew](https://github.com/jameskokoska/Cashew) 通过AI进行二次修改，仅用于个人学习参考，不涉及商业用途，原项目的开源协议及相关权利归属原作者所有。
-本人并非程序编程相关人员，所以代码都是通过AI进行完成，可读性极差。
+**Kashew** is a rebranded, modified fork of a chain of open-source projects:
 
-## 主要修改内容
-1. **删除云服务相关功能**：禁用 Google 登录、Firebase 同步/备份、Google Drive 备份等所有依赖第三方云服务的功能，数据仅存储于本地设备，保障隐私安全。
-2. **新增通知栏交易识别功能**：添加通知栏信息监听与解析逻辑，可自动提取银行、支付软件等发送的交易通知中的金额、交易类型等关键信息，快速生成对应交易记录（需授予通知访问权限）。
-3. **新增安卓原生组件**：新增当月支出，当月收入，当日支出，当日收入组件。
-4. **修复语言显示 Bug**：解决原版本中部分语言翻译错乱、显示异常的问题，确保界面文字展示准确、排版规范。
-5. **简化功能界面**：移除原应用中非核心的辅助功能按钮，精简界面布局，聚焦核心记账功能。
-6. **修改选择类型图标逻辑**：根据收入/支持显示相对应的类别图标
-## 已知问题
-1. 小组件数据只有手动打开Cashew之后才会更新
-2. 交易通知栏检测功能需要手动打开Cashew一次才会生效
-目前无法解决此问题。
-## 注意事项
-1. 本修改版仅用于个人学习、研究开源项目的开发逻辑与功能适配，请勿分发、传播或用于商业场景。
-2. 禁用云服务后，数据仅存储在本地设备，卸载应用或清除应用数据会导致记账记录丢失，请自行做好本地备份。
-3. 目前使用到的网络功能仅用于同步汇率数据。
-4. 通知栏交易识别功能依赖系统通知权限，部分应用的通知格式可能无法被正确解析，仅作为辅助录入方式。
-5. 所有修改均基于原项目的开源许可进行，若涉及原作者相关权利，请联系原项目处理。
+1. [**Cashew**](https://github.com/jameskokoska/Cashew) by [James Kokoska](https://github.com/jameskokoska), the original project.
+2. [**ADAIBLOG/Cashew**](https://github.com/ADAIBLOG/Cashew), a fork of the original that Kashew is directly based on.
+3. **Kashew**, this project, which builds on the fork above.
 
+All credit for the original app, its design and its core functionality belongs to James Kokoska and the Cashew contributors. Original copyrights remain with their respective authors.
+
+## License
+
+Kashew is licensed under the [GNU General Public License v3.0](LICENSE), the same license as upstream Cashew. You are free to use, modify and redistribute it under the terms of that license, including making source code available for any distributed modified versions and keeping the original copyright notices.
+
+## Main Changes
+
+1. **Removed cloud services**: Google sign-in, Firebase sync/backup, Google Drive backup and every other feature that depends on third-party cloud services are disabled. Data is stored only on the local device, for privacy.
+2. **Notification-based transaction detection**: Listens to and parses notifications from banks, payment apps and similar sources. It extracts the amount, transaction type and other key details to create transaction records quickly (requires notification access permission).
+3. **New native Android widgets**: Current-month expenses, current-month income, current-day expenses and current-day income.
+4. **Fixed language display bugs**: Resolved mixed-up or broken translations in some languages, so UI text is accurate and properly laid out.
+5. **Simplified UI**: Removed non-essential auxiliary buttons and streamlined the layout to focus on core expense tracking.
+6. **Changed category icon selection**: Category icons now match the transaction type (income or expense).
+
+## Known Issues
+
+1. Widget data only updates after Kashew is opened manually.
+2. Notification-based transaction detection only takes effect after Kashew has been opened manually once.
+
+There is currently no fix for these issues.
+
+## Notes
+
+1. Parts of this code were modified with the help of AI and its readability may be poor.
+2. With cloud services disabled, data is stored only on the local device. Uninstalling the app or clearing app data will delete your records, so please keep your own local backups.
+3. The only network feature in use is syncing exchange-rate data.
+4. Notification detection relies on system notification permission. Some apps' notification formats may not be parsed correctly, so treat it as an assistive entry method only.
+5. All modifications are released under GPL-3.0, as required by the original project's license.
