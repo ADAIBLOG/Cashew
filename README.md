@@ -1,7 +1,7 @@
 <h1 align="center" style="font-size:28px; line-height:1"><b>Kashew</b></h1>
 
 <div align="center">
-  <img alt="Kashew icon" src="promotional/icons/icon.png" width="150px">
+  <img alt="Kashew icon" src="branding/icon.png" width="150px">
 </div>
 
 <br />
