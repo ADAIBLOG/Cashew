@@ -19,12 +19,12 @@ class MonthlyIncomeWidgetProvider : HomeWidgetProvider() {
 
             val views = RemoteViews(context.packageName, R.layout.monthly_income_widget_layout).apply {
                 try {
-                  // 获取当前月份的阿拉伯数字
+                  // Get the current month as an Arabic numeral
                   val calendar = Calendar.getInstance()
-                  val currentMonth = (calendar.get(Calendar.MONTH) + 1).toString() // +1 因为月份从0开始
+                  val currentMonth = (calendar.get(Calendar.MONTH) + 1).toString() // +1 because months start from 0
                   
-                  // 直接设置正确的标题，不依赖任何可能失败的数据
-                  setTextViewText(R.id.monthly_income_title, "${currentMonth}月收入")
+                  // Set the correct title directly, not depending on any data that might fail
+                  setTextViewText(R.id.monthly_income_title, context.getString(R.string.widget_month_income_title, currentMonth.toInt()))
 
                   setTextViewText(R.id.monthly_income_amount, widgetData.getString("monthlyIncomeAmount", null)
                   ?: "0.00")
@@ -32,8 +32,8 @@ class MonthlyIncomeWidgetProvider : HomeWidgetProvider() {
                   setTextViewText(R.id.monthly_income_transactions_number, widgetData.getString("monthlyIncomeTransactionsNumber", null)
                   ?: "0 transactions")
                 }catch (e: Exception) {
-                  // 设置默认标题作为后备
-                  setTextViewText(R.id.monthly_income_title, "本月收入")
+                  // Set default title as fallback
+                  setTextViewText(R.id.monthly_income_title, context.getString(R.string.widget_monthly_income))
                 }
 
                 try {

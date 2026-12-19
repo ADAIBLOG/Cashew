@@ -472,7 +472,7 @@
   "error-getting-products": "Erro ao obter produtos",
   "error-getting-products-description": "Houve um erro ao se conectar à loja de aplicativos. Por favor, tente novamente mais tarde.",
   "error-processing-order": "Houve um erro no processamento de sua compra. Por favor, tente novamente.",
-  "order-confirmation": "Obrigado por apoiar o Cashew!",
+  "order-confirmation": "Obrigado por apoiar o Kashew!",
   "any-previous-purchases-restored": "Quaisquer compras anteriores foram restauradas",
   "already-purchased": "Já comprado",
   "current-plan": "Plano atual",
@@ -1178,7 +1178,7 @@
   "loans-details": "Detalhes dos empréstimos",
   "set-details": "Definir detalhes",
   "import-warning": "Aviso de importação",
-  "import-warning-description": "A importação pode falhar! Certifique-se de ter selecionado um arquivo de backup válido do Cashew [.sqlite] ou [.sql]",
+  "import-warning-description": "A importação pode falhar! Certifique-se de ter selecionado um arquivo de backup válido do Kashew [.sqlite] ou [.sql]",
   "duplicate-budget-question": "Orçamento duplicado?",
   "duplicate-budget": "Orçamento duplicado"
 }

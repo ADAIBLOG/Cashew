@@ -583,7 +583,7 @@ class _ImportCSVState extends State<ImportCSV> {
   }
 
   Future<String?> fetchDataFromCsvUrl(String? csvUrl) async {
-    throw ("从URL导入CSV功能已被禁用");
+    throw ("Importing CSV from a URL is disabled");
   }
 
   @override
@@ -799,7 +799,7 @@ Future saveSampleCSV({required BuildContext boxContext}) async {
       "",
     ]);
     String csv = ListToCsvConverter().convert(csvData);
-    String fileName = "cashew-import-template" +
+    String fileName = "kashew-import-template" +
         DateTime.now().millisecondsSinceEpoch.toString() +
         ".csv";
     return saveCSV(boxContext: boxContext, csv: csv, fileName: fileName);

@@ -384,14 +384,14 @@ class _SetCustomCurrencyState extends State<SetCustomCurrency> {
           if (amount == 0 || amountString == "") {
             customCurrencyAmountsMap.remove(widget.currencyKey);
           } else {
-            // Convert user input: "1 [当前货币] = X [目标货币]" 
-            // to system storage: "1 USD = Y [目标货币]"
+            // Convert user input: "1 [current currency] = X [target currency]"
+            // to system storage: "1 USD = Y [target currency]"
             String? primaryCurrency = Provider.of<AllWallets>(context, listen: false)
                 .indexedByPk[appStateSettings["selectedWalletPk"]]!
                 .currency;
             // Get the exchange rate of primary currency to USD
             double primaryToUSDRate = getCurrencyExchangeRate(primaryCurrency ?? "USD");
-            // Calculate 1 USD = (amount / primaryToUSDRate) [目标货币]
+            // Calculate 1 USD = (amount / primaryToUSDRate) [target currency]
             double usdToTargetCurrency = amount / primaryToUSDRate;
             customCurrencyAmountsMap[widget.currencyKey] = usdToTargetCurrency;
           }

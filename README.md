@@ -20,6 +20,10 @@ All credit for the original app, its design and its core functionality belongs t
 
 Kashew is licensed under the [GNU General Public License v3.0](LICENSE), the same license as upstream Cashew. You are free to use, modify and redistribute it under the terms of that license, including making source code available for any distributed modified versions and keeping the original copyright notices.
 
+## AI Disclosure
+
+This project's modifications, including the code changes, translations and documentation, were built and edited with the help of AI tools. The code may contain mistakes, and its readability may vary. Please review it yourself before relying on it, and always keep backups of your data.
+
 ## Main Changes
 
 1. **Removed cloud services**: Google sign-in, Firebase sync/backup, Google Drive backup and every other feature that depends on third-party cloud services are disabled. Data is stored only on the local device, for privacy.
@@ -38,7 +42,7 @@ There is currently no fix for these issues.
 
 ## Notes
 
-1. Parts of this code were modified with the help of AI and its readability may be poor.
+1. AI was used to build and edit this project (see [AI Disclosure](#ai-disclosure)).
 2. With cloud services disabled, data is stored only on the local device. Uninstalling the app or clearing app data will delete your records, so please keep your own local backups.
 3. The only network feature in use is syncing exchange-rate data.
 4. Notification detection relies on system notification permission. Some apps' notification formats may not be parsed correctly, so treat it as an assistive entry method only.

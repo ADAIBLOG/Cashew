@@ -223,13 +223,13 @@ class HandleWillPopScope extends StatelessWidget {
 
         // Deselect selected transactions
         int notEmpty = 0;
-        // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+        // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
         Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
         for (String key in newSelectedID.keys) {
           if (newSelectedID[key]?.isNotEmpty == true) notEmpty++;
           newSelectedID[key] = [];
         }
-        // 修改value属性，ValueNotifier会自动触发notifyListeners
+        // Modify the value property; ValueNotifier triggers notifyListeners automatically
         globalSelectedID.value = newSelectedID;
 
         // Allow the back button to exit the app when on home
@@ -382,8 +382,8 @@ class PageNavigationFrameworkState extends State<PageNavigationFramework> {
       await initializeNotificationsPlatform();
 
       bool isChangelogShown = showChangelog(context);
-      // 移除评价功能相关代码
-      bool isRatingPopupShown = false; // 保持变量以避免破坏其他逻辑
+      // Removed code related to the rating feature
+      bool isRatingPopupShown = false; // Keep the variable to avoid breaking other logic
 
 
       await initializeDefaultDatabase();
@@ -398,7 +398,7 @@ class PageNavigationFrameworkState extends State<PageNavigationFramework> {
       }
 
       // Do this after cloud functions attempt (i.e. if user is not signed in we can show it)
-      // 简化条件检查，移除评价弹窗相关判断
+      // Simplified condition check, removed rating popup related checks
       if (isChangelogShown == false) {
         // Remove backup reminder popup since it's not implemented
       }

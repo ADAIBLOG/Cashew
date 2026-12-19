@@ -823,7 +823,7 @@ class _AddTransactionPageState extends State<AddTransactionPage>
     }
     if (widget.selectedAmount != null) {
       selectedAmount = (widget.selectedAmount ?? 0).abs();
-      // 移除自动设置selectedIncome的代码，让selectedIncome保持默认值false，或由category或显式参数决定
+      // Removed the code that auto-sets selectedIncome, so selectedIncome keeps its default false or is determined by category or an explicit parameter
     }
     if (widget.selectedCategory != null) {
       selectedCategory = widget.selectedCategory;
@@ -941,7 +941,7 @@ class _AddTransactionPageState extends State<AddTransactionPage>
           appStateSettings["stayAfterSettingAmount"] == true;
 
       if (stayAfterAmount) {
-        // 金额按钮显示“设定金额”，设置完只关闭弹窗、停留在添加交易页
+        // The amount button shows "Set amount"; after setting, only close the dialog and stay on the add transaction page
         selectAmountPopup();
       } else {
         selectAmountPopup(
@@ -1779,26 +1779,26 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                         if (loanObjective != null) {
                           bool isDifferenceMode = loanObjective.amount == -1 && appStateSettings["longTermLoansDifferenceFeature"] == true;
                           
-                          // 已收款状态 (incomeLabel)
+                          // Received status (incomeLabel)
                           if (isDifferenceMode) {
-                            incomeLabel = "借入";
+                            incomeLabel = "borrowed".tr();
                           } else if (loanObjective.income == false) {
-                            // 借出
-                            incomeLabel = "收款";
+                            // Lent
+                            incomeLabel = "collected".tr();
                           } else {
-                            // 借入
-                            incomeLabel = "借入";
+                            // Borrowed
+                            incomeLabel = "borrowed".tr();
                           }
                           
-                          // 已支付状态 (expenseLabel)
+                          // Paid status (expenseLabel)
                           if (isDifferenceMode) {
-                            expenseLabel = "借出";
+                            expenseLabel = "lent".tr();
                           } else if (loanObjective.income == false) {
-                            // 借出
-                            expenseLabel = "借出";
+                            // Lent
+                            expenseLabel = "lent".tr();
                           } else {
-                            // 借入
-                            expenseLabel = "还账";
+                            // Borrowed
+                            expenseLabel = "paid".tr();
                           }
                         }
                       }

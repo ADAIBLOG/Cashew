@@ -152,7 +152,7 @@ class ExportCSV extends StatelessWidget {
 
       String fileName;
       if (dateTimeRange != null) {
-        fileName = "cashew-" +
+        fileName = "kashew-" +
             (DateTime.now().millisecondsSinceEpoch).toString() +
             "-" +
             dateTimeRange.start.year.toString() +
@@ -169,7 +169,7 @@ class ExportCSV extends StatelessWidget {
             ".csv";
       } else {
         fileName =
-            "cashew-" + cleanFileNameString(DateTime.now().toString()) + ".csv";
+            "kashew-" + cleanFileNameString(DateTime.now().toString()) + ".csv";
       }
 
       await saveCSV(boxContext: boxContext, csv: csv, fileName: fileName);

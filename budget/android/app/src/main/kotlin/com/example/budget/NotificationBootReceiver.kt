@@ -16,12 +16,12 @@ class NotificationBootReceiver : BroadcastReceiver() {
             return
         }
 
-        // 国产 ROM 开机/应用更新后经常不会自动把 NotificationListenerService 绑回来。
-        // 这里主动请求一次重绑；requestRebind 只触发绑定，不会改动「通知使用权」，
-        // 因此不会出现「用禁用→启用组件方式重绑反而把权限弄丢」的问题。
+        // Chinese-vendor ROMs often do not rebind NotificationListenerService automatically after boot/app update.
+        // Actively request one rebind here; requestRebind only triggers binding and does not alter "Notification access",
+        // so it avoids the problem of "rebinding via disable -> enable component loses the permission".
         if (TransactionScannerService.isAccessGranted(context)) {
             val requested = TransactionScannerService.requestRebindNow(context)
-            Log.d("CashewBoot", "Boot/package-replaced rebind requested: $requested")
+            Log.d("KashewBoot", "Boot/package-replaced rebind requested: $requested")
         }
     }
 }

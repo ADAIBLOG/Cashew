@@ -16,8 +16,8 @@ class DailyExpenseWidgetProvider : HomeWidgetProvider() {
 
             val views = RemoteViews(context.packageName, R.layout.daily_expense_widget_layout).apply {
                 try {
-                    // 设置标题为"当日支出"
-                    setTextViewText(R.id.daily_expense_title, "当日支出")
+                    // Set title to context.getString(R.string.widget_daily_expense)
+                    setTextViewText(R.id.daily_expense_title, context.getString(R.string.widget_daily_expense))
 
                     setTextViewText(R.id.daily_expense_amount, widgetData.getString("dailyExpenseAmount", null)
                     ?: "0.00")
@@ -25,8 +25,8 @@ class DailyExpenseWidgetProvider : HomeWidgetProvider() {
                     setTextViewText(R.id.daily_expense_transactions_number, widgetData.getString("dailyExpenseTransactionsNumber", null)
                     ?: "0 transactions")
                 } catch (e: Exception) {
-                    // 设置默认标题作为后备
-                    setTextViewText(R.id.daily_expense_title, "当日支出")
+                    // Set default title as fallback
+                    setTextViewText(R.id.daily_expense_title, context.getString(R.string.widget_daily_expense))
                 }
 
                 try {

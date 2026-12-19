@@ -70,7 +70,7 @@ dependencies:
   flutter_lazy_indexed_stack: ^0.0.6 
   app_settings: ^5.1.1
   provider: ^6.1.2
-  # 移除in_app_review依赖
+  # Removed in_app_review dependency
   flutter_timezone: ^1.0.8
   device_preview: ^1.1.1 
   scrollable_positioned_list: ^0.3.8

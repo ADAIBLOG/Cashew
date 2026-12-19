@@ -23,15 +23,15 @@ import java.io.File
 import java.util.Locale
 
 /**
- * 纯原生通知监听服务：脱离 Flutter 引擎独立运行。
- * 系统在授予通知使用权后会独立绑定并拉起该服务（应用进程被杀也能继续接收通知）。
- * 这里负责：读取模板 -> 解析通知 -> 原生发出「点击添加」提醒，
- * 点击提醒时通过 int/extra payload 唤起 MainActivity，交由 Dart 打开添加交易页。
+  * Pure native notification listener service: runs independently of the Flutter engine.
+  * After notification access is granted, the system binds and starts this service on its own (it keeps receiving notifications even if the app process is killed).
+  * Responsible for: reading templates -> parsing notifications -> natively posting a "tap to add" reminder,
+  * tapping it launches MainActivity via an int/extra payload, and Dart opens the add-transaction page.
  */
 class TransactionScannerService : NotificationListenerService() {
 
     companion object {
-        private const val TAG = "CashewNativeScanner"
+        private const val TAG = "KashewNativeScanner"
         private const val CHANNEL_ID = "transaction_scan_channel"
         private const val KEEPALIVE_CHANNEL_ID = "listener_keepalive_channel"
         private const val KEEPALIVE_NOTIFICATION_ID = 911
@@ -42,12 +42,12 @@ class TransactionScannerService : NotificationListenerService() {
         private val recentMatches = LinkedHashMap<String, Long>()
 
         /**
-         * 系统是否真的把监听服务绑上了。
+         * Whether the system has actually bound the listener service.
          *
-         * 不能只看 enabled_notification_listeners：国产 ROM 的省电/后台清理会把服务解绑
-         * （甚至强停进程），但「通知使用权」仍然是开启状态，权限检查全部通过、功能却已失效。
-         * 这个标记在 onListenerConnected/onListenerDisconnected 里维护；进程被杀后随进程归零，
-         * 因此「进程活着但标记为 false」等价于「服务没绑上」。
+         * Do not rely only on enabled_notification_listeners: power saving/background cleanup on Chinese-vendor ROMs can unbind the service
+         * (even force-stop the process) while "Notification access" is still on, so all permission checks pass but the feature is dead.
+         * This flag is maintained in onListenerConnected/onListenerDisconnected; it resets to zero when the process is killed,
+         * so "process alive but flag false" is equivalent to "service not bound".
          */
         @Volatile
         private var listenerConnected = false
@@ -57,7 +57,7 @@ class TransactionScannerService : NotificationListenerService() {
         private var lastRebindRequestAt = 0L
         private var lastForceRebindAt = 0L
 
-        // 解绑后的重试间隔。系统会限制过于频繁的 rebind 请求，所以逐次拉长。
+        // Retry interval after unbinding. The system throttles overly frequent rebind requests, so it grows with each attempt.
         private val REBIND_DELAYS_MS = longArrayOf(2_000L, 10_000L, 30_000L, 90_000L)
         private const val MIN_REBIND_INTERVAL_MS = 3_000L
         private const val MIN_FORCE_REBIND_INTERVAL_MS = 30_000L
@@ -66,14 +66,14 @@ class TransactionScannerService : NotificationListenerService() {
 
         fun isAccessGranted(context: Context): Boolean {
             return try {
-                // Settings.Secure.ENABLED_NOTIFICATION_LISTENERS 是 @hide 常量，公开 SDK 编译不到，使用字符串字面量
+                // Settings.Secure.ENABLED_NOTIFICATION_LISTENERS is a @hide constant that cannot compile against the public SDK; use a string literal
                 val flat = Settings.Secure.getString(
                     context.contentResolver,
                     "enabled_notification_listeners",
                 ) ?: return false
                 if (flat.isEmpty()) return false
-                // 不同 ROM 的记录格式有差异（完整类名/短类名/仅包名），
-                // 应用内只有一个监听服务组件，按包名匹配即可，避免误判导致开关无法保存
+                // Record formats differ across ROMs (full class name / short class name / package name only);
+                // the app has only one listener service component, so matching by package name suffices and avoids false negatives that stop the switch from saving
                 val packageName = context.packageName
                 flat.split(":").any {
                     it == packageName || it.startsWith("$packageName/")
@@ -84,11 +84,11 @@ class TransactionScannerService : NotificationListenerService() {
         }
 
         /**
-         * 请求系统重新绑定通知监听服务（API 24+）。
+         * Asks the system to rebind the notification listener service (API 24+).
          *
-         * NotificationListenerService.requestRebind() 是系统文档指定的解绑恢复手段，也是
-         * onListenerDisconnected() 之后唯一允许调用的方法。它只触发重新绑定，不会改动
-         * 「通知使用权」，因此不像 setComponentEnabledSetting() 那样在部分 ROM 上丢权限。
+         * NotificationListenerService.requestRebind() is the recovery method the system docs specify after unbinding, and is also
+         * the only method allowed after onListenerDisconnected(). It only triggers rebinding and does not alter
+         * "Notification access", so unlike setComponentEnabledSetting() it does not lose the permission on some ROMs.
          */
         fun requestRebindNow(context: Context): Boolean {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return false
@@ -113,12 +113,12 @@ class TransactionScannerService : NotificationListenerService() {
         }
 
         /**
-         * 比 requestRebind 更彻底的一次恢复：先请求系统解绑本应用的服务，再立刻请求重绑。
-         * 相当于在 NMS 内部走一遍「解绑 / 重绑」流程（接近用户手动关掉再打开通知使用权），
-         * 但不会改动通知使用权本身，因此不会出现「权限被重置、应用内开关却还开着」的情况。
+         * A more thorough recovery than requestRebind: first ask the system to unbind this app's service, then request a rebind immediately.
+         * This is equivalent to running the "unbind / rebind" flow inside NMS (close to the user manually toggling notification access off and on),
+         * but does not alter the notification access itself, so there is no case of "permission reset while the in-app switch is still on".
          *
-         * 仅在普通 requestRebind 确实没把服务拉回来时作为最后手段调用。
-         * requestUnbind(ComponentName) 是 API 34 才有的静态方法。
+         * Called as a last resort only when a plain requestRebind did not actually bring the service back.
+         * requestUnbind(ComponentName) is a static method that only exists since API 34.
          */
         fun forceRebindNow(context: Context): Boolean {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
@@ -140,8 +140,8 @@ class TransactionScannerService : NotificationListenerService() {
         }
 
         /**
-         * 服务被系统解绑后，按退避间隔重试 requestRebind。
-         * 只在「权限仍在」时重试；用户主动撤销权限时不应反复重绑。
+         * After the system unbinds the service, retry requestRebind with backoff intervals.
+         * Retry only while "the permission is still granted"; do not rebind repeatedly when the user revoked it deliberately.
          */
         private fun scheduleRebind(context: Context) {
             if (!isAccessGranted(context)) return
@@ -170,8 +170,8 @@ class TransactionScannerService : NotificationListenerService() {
         listenerConnected = true
         cancelRebindAttempts()
         Log.i(TAG, "Notification listener connected")
-        // 以前台服务方式常驻：避免国产 ROM 省电机制冻结/杀死监听服务，
-        // 否则后台时「第一个通知正常、随后延迟、最终完全不识别」
+        // Stay resident as a foreground service: prevents power-saving on Chinese-vendor ROMs from freezing/killing the listener,
+        // otherwise in the background "the first notification works, then it lags, and finally nothing is recognized"
         startKeepAliveForeground()
     }
 
@@ -184,23 +184,23 @@ class TransactionScannerService : NotificationListenerService() {
         } catch (e: Exception) {
             Log.e(TAG, "stopForeground error", e)
         }
-        // 权限仍在、服务被系统解绑（省电模式/后台清理/强停）时主动拉回来
+        // If permission is still granted but the system unbound the service (power saving/background cleanup/force stop), pull it back proactively
         scheduleRebind(applicationContext)
     }
 
     override fun onDestroy() {
         listenerConnected = false
-        // 不要在这里取消 rebind 重试：系统解绑后通常紧接着销毁服务，
-        // 取消掉就再没人把服务拉回来了。Handler 只持有 applicationContext，不会泄漏 Service。
+        // Do not cancel rebind retries here: the system usually destroys the service right after unbinding,
+        // and if cancelled nobody will bring the service back. The Handler only holds applicationContext, so the Service does not leak.
         super.onDestroy()
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         if (sbn == null) return
-        // 过滤自己应用的通知，避免循环监听
+        // Filter out this app's own notifications to avoid listening loops
         if (sbn.packageName == OWN_PACKAGE) return
-        // 监听服务重新绑定后，系统可能重放通知栏里的活动通知，
-        // 跳过发布超过 60 秒的旧通知，避免恢复监听时一次性洪泛提示
+        // After the listener rebinds, the system may replay active notifications in the shade;
+        // skip old notifications posted more than 60 seconds ago to avoid a flood of prompts on recovery
         val postedAt = sbn.notification?.`when` ?: 0L
         if (postedAt > 0 && System.currentTimeMillis() - postedAt > 60_000L) return
         Thread { handleNotification(applicationContext, sbn) }.start()
@@ -210,20 +210,20 @@ class TransactionScannerService : NotificationListenerService() {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                // 旧版本安装用户可能已存在 IMPORTANCE_MIN 渠道，Android 不允许直接修改已有渠道的重要性，
-                // 需要先删除旧渠道再以 IMPORTANCE_NONE 重建，否则升级后常驻通知依然可见
+                // Users who installed an older version may already have an IMPORTANCE_MIN channel; Android does not allow changing an existing channel's importance directly,
+                // so delete the old channel and recreate it with IMPORTANCE_NONE, otherwise the persistent notification stays visible after upgrade
                 val existingChannel = nm.getNotificationChannel(KEEPALIVE_CHANNEL_ID)
                 if (existingChannel != null && existingChannel.importance != NotificationManager.IMPORTANCE_NONE) {
                     nm.deleteNotificationChannel(KEEPALIVE_CHANNEL_ID)
                 }
-                // IMPORTANCE_NONE：常驻通知完全不可见（不显示状态栏图标、不出现在通知栏），
-                // 但前台服务的保活效果不变。检测提示用的是另一个高优级渠道，不受影响。
+                // IMPORTANCE_NONE: the persistent notification is fully invisible (no status bar icon, not in the shade),
+                // while the foreground service keep-alive effect is unchanged. Detection prompts use a separate high-priority channel and are unaffected.
                 val channel = NotificationChannel(
                     KEEPALIVE_CHANNEL_ID,
-                    "交易通知检测",
+                    getString(R.string.scanner_channel_name),
                     NotificationManager.IMPORTANCE_NONE,
                 ).apply {
-                    description = "保持交易通知检测服务常驻运行"
+                    description = getString(R.string.scanner_channel_description)
                     setShowBadge(false)
                 }
                 nm.createNotificationChannel(channel)
@@ -241,8 +241,8 @@ class TransactionScannerService : NotificationListenerService() {
                 Notification.Builder(this)
             }
             builder.setSmallIcon(R.drawable.notification_icon_android2)
-                .setContentTitle("岁计")
-                .setContentText("正在检测交易通知")
+                .setContentTitle("Kashew")
+                .setContentText(getString(R.string.scanner_running))
                 .setContentIntent(contentIntent)
                 .setOngoing(true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -279,7 +279,7 @@ class TransactionScannerService : NotificationListenerService() {
                 val amount = getAmount(message, template.amountBefore, template.amountAfter)
                 if (amount == null) break
 
-                // 自动模式不需要标题，其余模式按前后定位串提取标题
+                // Auto mode needs no title; other modes extract the title using before/after anchor strings
                 val title = if (template.amountBefore == "auto" && template.amountAfter == "auto") {
                     null
                 } else {
@@ -454,8 +454,8 @@ class TransactionScannerService : NotificationListenerService() {
         }
         val amountString = String.format(Locale.US, "%.2f", amount)
         builder.setSmallIcon(R.drawable.notification_icon_android2)
-            .setContentTitle("检测到交易信息")
-            .setContentText("发现一笔金额为${amountString}的交易，点击添加")
+            .setContentTitle(context.getString(R.string.scanner_detected_title))
+            .setContentText(context.getString(R.string.scanner_detected_text, amountString))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
 
@@ -476,7 +476,7 @@ class TransactionScannerService : NotificationListenerService() {
                 "transaction_scan_channel",
                 NotificationManager.IMPORTANCE_HIGH,
             )
-            channel.description = "通知扫描交易"
+            channel.description = context.getString(R.string.scanner_scan_channel_description)
             nm.createNotificationChannel(channel)
         }
     }

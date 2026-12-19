@@ -110,7 +110,7 @@ class CategorySpendingTextList extends StatefulWidget {
 }
 
 class _CategorySpendingTextListState extends State<CategorySpendingTextList> {
-  // 缓存 stream，避免每次 build（包括设置开关触发的全量重建）都重新订阅数据库
+  // Cache the stream to avoid re-subscribing to the database on every build (including full rebuilds triggered by settings toggles)
   late final Stream<List<TransactionWallet>> _pinnedWalletsStream = database
       .getAllPinnedWallets(HomePageWidgetDisplay.CategorySpendingList)
       .$1;

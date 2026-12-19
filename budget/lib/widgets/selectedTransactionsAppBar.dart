@@ -122,11 +122,11 @@ class SelectedTransactionsAppBar extends StatelessWidget {
                           color: Theme.of(context).colorScheme.secondary,
                         ),
                         onPressed: () {
-                          // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                          // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                           Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                           newSelectedID[pageID] = [];
                           
-                          // 修改value属性，ValueNotifier会自动触发notifyListeners
+                          // Modify the value property; ValueNotifier triggers notifyListeners automatically
                           globalSelectedID.value = newSelectedID;
                         },
                       ),
@@ -306,11 +306,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
         );
       }
     }
-    // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+    // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
     Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
     newSelectedID[pageID] = [];
     
-    // 修改value属性，ValueNotifier会自动触发notifyListeners
+    // Modify the value property; ValueNotifier triggers notifyListeners automatically
     globalSelectedID.value = newSelectedID;
   }
 
@@ -356,11 +356,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                           routesToPopAfterDelete: RoutesToPopAfterDelete.None,
                         );
                         if (result == DeletePopupAction.Delete) {
-                          // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                          // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                           Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                           newSelectedID[pageID] = [];
                           
-                          // 修改value属性，ValueNotifier会自动触发notifyListeners
+                          // Modify the value property; ValueNotifier triggers notifyListeners automatically
                           globalSelectedID.value = newSelectedID;
                         }
                       },
@@ -392,11 +392,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                       "transactions".tr().toLowerCase(),
                             ),
                           );
-                          // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                          // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                           Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                           newSelectedID[pageID] = [];
                           
-                          // 修改value属性，ValueNotifier会自动触发notifyListeners
+                          // Modify the value property; ValueNotifier triggers notifyListeners automatically
                           globalSelectedID.value = newSelectedID;
                         },
                       ),
@@ -426,11 +426,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                               ),
                             );
                           }
-                          // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                          // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                           Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                           newSelectedID[pageID] = globalTransactionsListedOnPageID[pageID] ?? [];
                           
-                          // 修改value属性，ValueNotifier会自动触发notifyListeners
+                          // Modify the value property; ValueNotifier triggers notifyListeners automatically
                           globalSelectedID.value = newSelectedID;
                         },
                       ),
@@ -492,11 +492,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                           : "transactions".tr().toLowerCase()),
                                 ),
                               );
-                              // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                              // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                               Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                               newSelectedID[pageID] = [];
                               
-                              // 修改value属性，ValueNotifier会自动触发notifyListeners
+                              // Modify the value property; ValueNotifier triggers notifyListeners automatically
                               globalSelectedID.value = newSelectedID;
                             },
                           ),
@@ -579,11 +579,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                 ),
                               );
 
-                              // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                              // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                               Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                               newSelectedID[pageID] = [];
                               
-                              // 修改value属性，ValueNotifier会自动触发notifyListeners
+                              // Modify the value property; ValueNotifier triggers notifyListeners automatically
                               globalSelectedID.value = newSelectedID;
                             },
                           ),
@@ -634,11 +634,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                           : "transactions".tr().toLowerCase()),
                                 ),
                               );
-                              // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                              // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                               Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                               newSelectedID[pageID] = [];
                               
-                              // 修改value属性，ValueNotifier会自动触发notifyListeners
+                              // Modify the value property; ValueNotifier triggers notifyListeners automatically
                               globalSelectedID.value = newSelectedID;
                             },
                           ),
@@ -682,11 +682,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                                 .toLowerCase()),
                                   ),
                                 );
-                                // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                                // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                                 Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                                 newSelectedID[pageID] = [];
                                 
-                                // 修改value属性，ValueNotifier会自动触发notifyListeners
+                                // Modify the value property; ValueNotifier triggers notifyListeners automatically
                                 globalSelectedID.value = newSelectedID;
                               },
                             ),
@@ -742,11 +742,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                   ),
                                 );
 
-                                // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                                // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                                 Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                                 newSelectedID[pageID] = [];
                                 
-                                // 修改value属性，ValueNotifier会自动触发notifyListeners
+                                // Modify the value property; ValueNotifier triggers notifyListeners automatically
                                 globalSelectedID.value = newSelectedID;
                               },
                             ),
@@ -798,11 +798,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                   ),
                                 );
 
-                                // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                                // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                                 Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                                 newSelectedID[pageID] = [];
                                 
-                                // 修改value属性，ValueNotifier会自动触发notifyListeners
+                                // Modify the value property; ValueNotifier triggers notifyListeners automatically
                                 globalSelectedID.value = newSelectedID;
                               },
                             ),
@@ -852,11 +852,11 @@ class SelectedTransactionsAppBarMenu extends StatelessWidget {
                                   ),
                                 );
 
-                                // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                                // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                                 Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                                 newSelectedID[pageID] = [];
                                 
-                                // 修改value属性，ValueNotifier会自动触发notifyListeners
+                                // Modify the value property; ValueNotifier triggers notifyListeners automatically
                                 globalSelectedID.value = newSelectedID;
                               },
                             ),

@@ -68,7 +68,7 @@ Future<bool> runNotificationPayLoads(context) async {
   if (kIsWeb) return false;
   if (notificationPayload == null) return false;
   
-  // 处理即将到来的交易通知
+  // Handle upcoming transaction notifications
   if (notificationPayload == "upcomingTransaction") {
     // When the notification comes in, the transaction is past due!
     pushRoute(
@@ -93,7 +93,7 @@ Future<bool> runNotificationPayLoads(context) async {
     );
     return true;
   } else {
-    // 处理自动交易通知，payload是JSON格式
+    // Handle auto transaction notifications; payload is in JSON format
     try {
       Map<String, dynamic> payloadData = jsonDecode(notificationPayload!);
       if (payloadData["type"] == "addTransaction") {
@@ -103,7 +103,7 @@ Future<bool> runNotificationPayLoads(context) async {
         String? dateStr = payloadData["date"];
         DateTime? selectedDate = dateStr != null ? DateTime.parse(dateStr) : null;
         
-        // 获取模板信息
+        // Get template info
         ScannerTemplate? template;
         if (templatePk != null) {
           try {
@@ -113,13 +113,13 @@ Future<bool> runNotificationPayLoads(context) async {
           }
         }
         
-        // 获取钱包信息
+        // Get wallet info
         TransactionWallet? wallet;
         if (template != null && template.walletFk != "-1") {
           wallet = await database.getWalletInstanceOrNull(template.walletFk);
         }
         
-        // 获取类别信息
+        // Get category info
         TransactionCategory? category;
         TransactionCategory? subCategory;
         if (title != null) {
@@ -130,7 +130,7 @@ Future<bool> runNotificationPayLoads(context) async {
         
         if (category == null && template != null) {
           category = await database.getCategoryInstanceOrNull(template.defaultCategoryFk);
-          // 默认类别为子分类时，拆分为主分类+子分类
+          // When the default category is a subcategory, split into main category + subcategory
           if (category != null && category.mainCategoryPk != null) {
             TransactionCategory? mainCategory = await database
                 .getCategoryInstanceOrNull(category.mainCategoryPk!);

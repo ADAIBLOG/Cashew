@@ -472,7 +472,7 @@
   "error-getting-products": "Błąd zdobywania produktów",
   "error-getting-products-description": "Wystąpił błąd połączenia. Spróbuj ponownie później.",
   "error-processing-order": "Wystąpił błąd przetwarzania. Spróbuj ponownie później.",
-  "order-confirmation": "Dziękujemy za wsparcie Cashew!",
+  "order-confirmation": "Dziękujemy za wsparcie Kashew!",
   "any-previous-purchases-restored": "Wszelkie wcześniejsze zakupy zostały przywrócone",
   "already-purchased": "Już zakupiona",
   "current-plan": "Obecny plan",
@@ -1178,7 +1178,7 @@
   "loans-details": "Szczegóły pożyczki",
   "set-details": "Ustaw szczegóły",
   "import-warning": "Ostrzeżenie dotyczące importu",
-  "import-warning-description": "Import może się nie powieść! Upewnij się, że wybrałeś odpowiedni rodzaj kopii zapasowej Cashew [.sqlite] lub [.sql]",
+  "import-warning-description": "Import może się nie powieść! Upewnij się, że wybrałeś odpowiedni rodzaj kopii zapasowej Kashew [.sqlite] lub [.sql]",
   "duplicate-budget-question": "Zduplikowany budżet?",
   "duplicate-budget": "Duplikat budżetu"
 }

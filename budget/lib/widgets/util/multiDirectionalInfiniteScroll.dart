@@ -89,7 +89,7 @@ class MultiDirectionalInfiniteScrollState
 
     if (_scrollController.position.minScrollExtent == clampedPosition ||
         _scrollController.position.maxScrollExtent == clampedPosition) {
-      // 移除直接调用notifyListeners的代码，ScrollController会自动处理滚动事件
+      // Removed direct notifyListeners call; ScrollController handles scroll events automatically
       Future.delayed(Duration(milliseconds: 1), () {
         clampedPosition = positionToScroll.clamp(
             _scrollController.position.minScrollExtent,
@@ -157,11 +157,11 @@ class MultiDirectionalInfiniteScrollState
   Widget build(BuildContext context) {
     return MouseRegion(
       onEnter: (_) {
-        // 修改value属性，ValueNotifier会自动触发notifyListeners
+        // Modify the value property; ValueNotifier triggers notifyListeners automatically
         cancelParentScroll.value = true;
       },
       onExit: (_) {
-        // 修改value属性，ValueNotifier会自动触发notifyListeners
+        // Modify the value property; ValueNotifier triggers notifyListeners automatically
         cancelParentScroll.value = false;
       },
       child: Listener(

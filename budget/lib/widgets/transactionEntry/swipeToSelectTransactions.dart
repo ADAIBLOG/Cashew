@@ -41,10 +41,10 @@ class _SwipeToSelectTransactionsState extends State<SwipeToSelectTransactions> {
                 return;
               }
               if (target.transactionKey != null) {
-                // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+                // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
                 Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
                 
-                // 确保对应的listID键存在
+                // Ensure the corresponding listID key exists
                 if (newSelectedID[widget.listID] == null) {
                   newSelectedID[widget.listID] = [];
                 }
@@ -54,7 +54,7 @@ class _SwipeToSelectTransactionsState extends State<SwipeToSelectTransactions> {
                       .contains(target.transactionKey!)) {
                     newSelectedID[widget.listID]!
                         .add(target.transactionKey!);
-                    // 修改value属性，ValueNotifier会自动触发notifyListeners
+                    // Modify the value property; ValueNotifier triggers notifyListeners automatically
                     globalSelectedID.value = newSelectedID;
                     HapticFeedback.selectionClick();
                   }
@@ -63,7 +63,7 @@ class _SwipeToSelectTransactionsState extends State<SwipeToSelectTransactions> {
                       .contains(target.transactionKey!)) {
                     newSelectedID[widget.listID]!
                         .remove(target.transactionKey);
-                    // 修改value属性，ValueNotifier会自动触发notifyListeners
+                    // Modify the value property; ValueNotifier triggers notifyListeners automatically
                     globalSelectedID.value = newSelectedID;
                     HapticFeedback.selectionClick();
                   }

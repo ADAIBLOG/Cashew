@@ -472,7 +472,7 @@
   "error-getting-products": "Error sa pagkuha ng mga produkto",
   "error-getting-products-description": "Mayroong isang error na kumokonekta sa App Store. Subukang muli mamaya.",
   "error-processing-order": "Mayroong isang error na pagproseso ng iyong pagbili. Pakisubukang muli.",
-  "order-confirmation": "Salamat sa pagsuporta sa Cashew!",
+  "order-confirmation": "Salamat sa pagsuporta sa Kashew!",
   "any-previous-purchases-restored": "Ang anumang mga nakaraang pagbili ay naibalik",
   "already-purchased": "Nabili na",
   "current-plan": "Kasalukuyang plano",
@@ -1178,7 +1178,7 @@
   "loans-details": "Mga Detalye ng Pautang",
   "set-details": "Itakda ang Mga Detalye",
   "import-warning": "Babala sa Pag-import",
-  "import-warning-description": "Maaaring mabigo ang pag-import! Pakitiyak na nakapili ka ng wastong Cashew [.sqlite] o [.sql] backup file",
+  "import-warning-description": "Maaaring mabigo ang pag-import! Pakitiyak na nakapili ka ng wastong Kashew [.sqlite] o [.sql] backup file",
   "duplicate-budget-question": "Duplicate na Badyet?",
   "duplicate-budget": "Dobleng Badyet"
 }
