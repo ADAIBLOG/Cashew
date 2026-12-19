@@ -2029,7 +2029,11 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                     selectedSubCategory: selectedSubCategory,
                     setSelectedSubCategory: setSelectedSubCategory,
                     skipIfSet: false,
-                    selectedIncomeInitial: selectedIncome,
+                    // A refund goes in an expense category
+                    selectedIncomeInitial:
+                        selectedType == TransactionSpecialType.refund
+                            ? false
+                            : selectedIncome,
                   );
                 },
                 color: Colors.transparent,
@@ -2282,7 +2286,11 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                               selectedSubCategory: selectedSubCategory,
                               setSelectedSubCategory: setSelectedSubCategory,
                               skipIfSet: false,
-                              selectedIncomeInitial: selectedIncome,
+                              // A refund goes in an expense category
+                              selectedIncomeInitial:
+                                  selectedType == TransactionSpecialType.refund
+                                      ? false
+                                      : selectedIncome,
                             );
                           },
                         )
