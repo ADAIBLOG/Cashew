@@ -45,7 +45,8 @@ enum TransactionSpecialType {
   credit, //lent, withdraw, owed
   debt, //borrowed, deposit, owe
   // Money returned to an account (e.g. a purchase refund). It adds to the account
-  // balance (income == true) but is excluded from income and expense totals.
+  // balance (income == true) and is netted against expenses in spending totals,
+  // never counted as income. See isExpenseSide / isIncomeSide.
   // Must stay last: types are stored by index.
   refund,
 }
@@ -5587,20 +5588,17 @@ class FinanceDatabase extends _$FinanceDatabase {
             ? Constant(true)
             : tbl.categoryFk.equals("0").not();
     Expression<bool> isNotLoan = tbl.objectiveLoanFk.isNull() &
-        tbl.type.isNotInValues([
-          TransactionSpecialType.credit,
-          TransactionSpecialType.debt,
-          TransactionSpecialType.refund
-        ]);
+        tbl.type.isNotInValues(
+            [TransactionSpecialType.credit, TransactionSpecialType.debt]);
     Expression<bool> isIncome = searchFilters.expenseIncome.length <= 0
         ? Constant(true)
         : searchFilters.expenseIncome.contains(ExpenseIncome.income)
-            ? tbl.income.equals(true) & isBalanceCorrectionAnd & isNotLoan
+            ? isIncomeSide(tbl) & isBalanceCorrectionAnd & isNotLoan
             : Constant(false);
     Expression<bool> isExpense = searchFilters.expenseIncome.length <= 0
         ? Constant(true)
         : searchFilters.expenseIncome.contains(ExpenseIncome.expense)
-            ? tbl.income.equals(false) & isBalanceCorrectionAnd & isNotLoan
+            ? isExpenseSide(tbl) & isBalanceCorrectionAnd & isNotLoan
             : Constant(false);
     Expression<bool> isPositiveCashFlow =
         searchFilters.positiveCashFlow == true ||
@@ -5853,9 +5851,7 @@ class FinanceDatabase extends _$FinanceDatabase {
               isFilterSelectedWithDefaults(budgetTransactionFilters,
                   BudgetTransactionFilters.includeIncome),
             ) |
-            (budget?.income == true
-                ? (tbl.income.equals(true))
-                : (tbl.income.equals(false)))
+            (budget?.income == true ? isIncomeSide(tbl) : isExpenseSide(tbl))
         : Constant(true);
 
     Expression<bool> includeDebtAndCredit = budgetTransactionFilters
@@ -5993,7 +5989,7 @@ class FinanceDatabase extends _$FinanceDatabase {
           ..where((tbl) {
             return tbl.dateCreated.isBetweenValues(startDate, endDate) &
                 tbl.paid.equals(true) &
-                tbl.income.equals(false) &
+                isExpenseSide(tbl) &
                 isInCategory(tbl, categoryFks, categoryFksExclude) &
                 tbl.transactionOwnerEmail.equals(userEmail);
           })
@@ -6036,8 +6032,28 @@ class FinanceDatabase extends _$FinanceDatabase {
         : Constant(true));
   }
 
+  // A refund is stored as income (it adds money to the account) but it reduces
+  // spending, so it counts on the expense side of every total: expenses are
+  // negative and a refund is positive, so summing them nets the refund out.
+  Expression<bool> isExpenseSide($TransactionsTable tbl) {
+    return tbl.income.equals(false) |
+        tbl.type.equalsNullable(TransactionSpecialType.refund.index);
+  }
+
+  Expression<bool> isIncomeSide($TransactionsTable tbl) {
+    return tbl.income.equals(true) &
+        (tbl.type.isNull() |
+            tbl.type
+                .equalsNullable(TransactionSpecialType.refund.index)
+                .not());
+  }
+
   Expression<bool> onlyShowBasedOnIncome($TransactionsTable tbl, bool? income) {
-    return (income != null ? tbl.income.equals(income) : Constant(true));
+    return (income == null
+        ? Constant(true)
+        : income
+            ? isIncomeSide(tbl)
+            : isExpenseSide(tbl));
   }
 
   Expression<bool> onlyShowBasedOnIncomeObjective(
@@ -6492,11 +6508,8 @@ class FinanceDatabase extends _$FinanceDatabase {
       $TransactionsTable tbl, bool enabled) {
     return (enabled == false ? Constant(true) : Constant(false)) |
         ((tbl.objectiveLoanFk.isNull() &
-            tbl.type.isNotInValues([
-              TransactionSpecialType.credit,
-              TransactionSpecialType.debt,
-              TransactionSpecialType.refund
-            ]) &
+            tbl.type.isNotInValues(
+                [TransactionSpecialType.credit, TransactionSpecialType.debt]) &
             tbl.categoryFk.equals("0").not()));
   }
 
@@ -6543,8 +6556,6 @@ class FinanceDatabase extends _$FinanceDatabase {
               forcedDateTimeRange: forcedDateTimeRange,
             ) &
             onlyShowBasedOnTimeRange(transactions, startDate, null, null) &
-            evaluateIfNull(
-                transactions.income.equals(isIncome ?? true), isIncome, true) &
             onlyShowBasedOnIncome(transactions, isIncome));
       mergedStreams.add(query
           .map((row) => TotalWithCount(
@@ -6568,11 +6579,7 @@ class FinanceDatabase extends _$FinanceDatabase {
       ..where((startDate == null
               ? Constant(true)
               : transactions.dateCreated.isBiggerThanValue(startDate)) &
-          (isIncome == null
-              ? Constant(true)
-              : isIncome == true
-                  ? transactions.income.equals(true)
-                  : transactions.income.equals(false)) &
+          onlyShowBasedOnIncome(transactions, isIncome) &
           transactions.walletFk.equals(walletPk) &
           onlyShowIfNotBalanceCorrection(transactions, isIncome));
     return query.map((row) => row.read(totalAmt)).watchSingleOrNull();
