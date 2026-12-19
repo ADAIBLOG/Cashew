@@ -1180,5 +1180,6 @@
   "import-warning": "Avertissement d'importation",
   "import-warning-description": "L'importation peut échouer ! Veuillez vous assurer d'avoir sélectionné un fichier de sauvegarde Kashew [.sqlite] ou [.sql] valide.",
   "duplicate-budget-question": "Budget en double ?",
-  "duplicate-budget": "Budget en double"
+  "duplicate-budget": "Budget en double",
+  "refund": "Remboursement"
 }

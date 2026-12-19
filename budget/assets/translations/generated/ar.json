@@ -1180,5 +1180,6 @@
   "import-warning": "تحذير الاستيراد",
   "import-warning-description": "قد يفشل الاستيراد! الرجاء التأكد من تحديد ملف نسخة احتياطية صالح لـ Kashew [.sqlite] أو [.sql].",
   "duplicate-budget-question": "ميزانية مكررة؟",
-  "duplicate-budget": "ميزانية مكررة"
+  "duplicate-budget": "ميزانية مكررة",
+  "refund": "استرداد"
 }

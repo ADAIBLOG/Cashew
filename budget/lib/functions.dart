@@ -798,6 +798,10 @@ IconData getTransactionTypeIcon(TransactionSpecialType? selectedType) {
     return appStateSettings["outlinedIcons"]
         ? Icons.unarchive_outlined
         : Icons.unarchive_rounded;
+  } else if (selectedType == TransactionSpecialType.refund) {
+    return appStateSettings["outlinedIcons"]
+        ? Icons.undo_outlined
+        : Icons.undo_rounded;
   }
   return appStateSettings["outlinedIcons"]
       ? Icons.event_repeat_outlined

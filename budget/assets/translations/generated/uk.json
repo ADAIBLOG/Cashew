@@ -1180,5 +1180,6 @@
   "import-warning": "Попередження про імпорт",
   "import-warning-description": "Імпорт може не вдатися! Переконайтеся, що ви вибрали дійсний файл резервної копії Kashew [.sqlite] або [.sql]",
   "duplicate-budget-question": "Дубльований бюджет?",
-  "duplicate-budget": "Дубльований бюджет"
+  "duplicate-budget": "Дубльований бюджет",
+  "refund": "Refund"
 }

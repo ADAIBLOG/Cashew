@@ -1180,5 +1180,6 @@
   "import-warning": "Importwaarschuwing",
   "import-warning-description": "Het importeren mislukt mogelijk! Zorg ervoor dat u een geldig Kashew-back-upbestand [.sqlite] of [.sql] hebt geselecteerd",
   "duplicate-budget-question": "Dubbele begroting?",
-  "duplicate-budget": "Dubbele begroting"
+  "duplicate-budget": "Dubbele begroting",
+  "refund": "Terugbetaling"
 }

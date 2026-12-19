@@ -1180,5 +1180,6 @@
   "import-warning": "Babala sa Pag-import",
   "import-warning-description": "Maaaring mabigo ang pag-import! Pakitiyak na nakapili ka ng wastong Kashew [.sqlite] o [.sql] backup file",
   "duplicate-budget-question": "Duplicate na Badyet?",
-  "duplicate-budget": "Dobleng Badyet"
+  "duplicate-budget": "Dobleng Badyet",
+  "refund": "Refund"
 }

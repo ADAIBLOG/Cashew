@@ -44,6 +44,10 @@ enum TransactionSpecialType {
   repetitive,
   credit, //lent, withdraw, owed
   debt, //borrowed, deposit, owe
+  // Money returned to an account (e.g. a purchase refund). It adds to the account
+  // balance (income == true) but is excluded from income and expense totals.
+  // Must stay last: types are stored by index.
+  refund,
 }
 
 enum ObjectiveType {
@@ -5583,8 +5587,11 @@ class FinanceDatabase extends _$FinanceDatabase {
             ? Constant(true)
             : tbl.categoryFk.equals("0").not();
     Expression<bool> isNotLoan = tbl.objectiveLoanFk.isNull() &
-        tbl.type.isNotInValues(
-            [TransactionSpecialType.credit, TransactionSpecialType.debt]);
+        tbl.type.isNotInValues([
+          TransactionSpecialType.credit,
+          TransactionSpecialType.debt,
+          TransactionSpecialType.refund
+        ]);
     Expression<bool> isIncome = searchFilters.expenseIncome.length <= 0
         ? Constant(true)
         : searchFilters.expenseIncome.contains(ExpenseIncome.income)
@@ -6485,8 +6492,11 @@ class FinanceDatabase extends _$FinanceDatabase {
       $TransactionsTable tbl, bool enabled) {
     return (enabled == false ? Constant(true) : Constant(false)) |
         ((tbl.objectiveLoanFk.isNull() &
-            tbl.type.isNotInValues(
-                [TransactionSpecialType.credit, TransactionSpecialType.debt]) &
+            tbl.type.isNotInValues([
+              TransactionSpecialType.credit,
+              TransactionSpecialType.debt,
+              TransactionSpecialType.refund
+            ]) &
             tbl.categoryFk.equals("0").not()));
   }
 

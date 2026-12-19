@@ -1180,5 +1180,6 @@
   "import-warning": "Import Advarsel",
   "import-warning-description": "Importen kan mislykkes! Sørg for at du har valgt en gyldig Kashew [.sqlite] eller [.sql] sikkerhetskopifil",
   "duplicate-budget-question": "Duplisert budsjett?",
-  "duplicate-budget": "Duplikatbudsjett"
+  "duplicate-budget": "Duplikatbudsjett",
+  "refund": "Refund"
 }

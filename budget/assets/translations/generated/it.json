@@ -1180,5 +1180,6 @@
   "import-warning": "Avviso di importazione",
   "import-warning-description": "L'importazione potrebbe non riuscire! Assicurati di aver selezionato un file di backup Kashew [.sqlite] o [.sql] valido",
   "duplicate-budget-question": "Budget duplicato?",
-  "duplicate-budget": "Bilancio duplicato"
+  "duplicate-budget": "Bilancio duplicato",
+  "refund": "Rimborso"
 }

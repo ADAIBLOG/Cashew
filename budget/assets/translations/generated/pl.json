@@ -1180,5 +1180,6 @@
   "import-warning": "Ostrzeżenie dotyczące importu",
   "import-warning-description": "Import może się nie powieść! Upewnij się, że wybrałeś odpowiedni rodzaj kopii zapasowej Kashew [.sqlite] lub [.sql]",
   "duplicate-budget-question": "Zduplikowany budżet?",
-  "duplicate-budget": "Duplikat budżetu"
+  "duplicate-budget": "Duplikat budżetu",
+  "refund": "Zwrot"
 }

@@ -1220,7 +1220,8 @@
   "import-warning-description": "Import may fail! Please make sure you have selected a valid Kashew [.sqlite] or [.sql] backup file",
   "duplicate-budget-question": "Duplicate Budget?",
   "duplicate-budget": "Duplicate Budget",
-  "monthly-expense": "Monthly Expense"
+  "monthly-expense": "Monthly Expense",
+  "refund": "Refund"
 }
 
 

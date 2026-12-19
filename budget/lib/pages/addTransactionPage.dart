@@ -76,12 +76,14 @@ dynamic transactionTypeDisplayToEnum = {
   "Repetitive": TransactionSpecialType.repetitive,
   "Borrowed": TransactionSpecialType.debt,
   "Lent": TransactionSpecialType.credit,
+  "Refund": TransactionSpecialType.refund,
   null: "Default",
   TransactionSpecialType.upcoming: "Upcoming",
   TransactionSpecialType.subscription: "Subscription",
   TransactionSpecialType.repetitive: "Repetitive",
   TransactionSpecialType.debt: "Borrowed",
   TransactionSpecialType.credit: "Lent",
+  TransactionSpecialType.refund: "Refund",
 };
 
 class AddTransactionPage extends StatefulWidget {
@@ -191,7 +193,8 @@ class _AddTransactionPageState extends State<AddTransactionPage>
         setIncome &&
         category.categoryPk != "0" &&
         selectedType != TransactionSpecialType.credit &&
-        selectedType != TransactionSpecialType.debt) {
+        selectedType != TransactionSpecialType.debt &&
+        selectedType != TransactionSpecialType.refund) {
       setSelectedIncome(category.income);
     }
     setState(() {
@@ -256,6 +259,8 @@ class _AddTransactionPageState extends State<AddTransactionPage>
         selectedIncome = false;
       } else if (selectedType == TransactionSpecialType.debt) {
         selectedIncome = true;
+      } else if (selectedType == TransactionSpecialType.refund) {
+        selectedIncome = true;
       }
 
       if (widget.transaction != null &&
@@ -285,8 +290,24 @@ class _AddTransactionPageState extends State<AddTransactionPage>
               selectedType == TransactionSpecialType.upcoming)) {
         selectedPaid = false;
       }
+      // A refund is applied to the account right away
+      if (selectedType == TransactionSpecialType.refund) {
+        selectedPaid = true;
+      }
     });
     return;
+  }
+
+  // Switching to the Expense or Income tab turns a refund back into a normal transaction
+  void setSelectedIncomeFromTab(bool value) {
+    if (selectedType == TransactionSpecialType.refund) {
+      setSelectedType("Default");
+    }
+    setSelectedIncome(value);
+  }
+
+  void setSelectedRefundTab() {
+    setSelectedType("Refund");
   }
 
   void setSelectedPayer(String payer) {
@@ -404,7 +425,8 @@ class _AddTransactionPageState extends State<AddTransactionPage>
 
   Future<bool> addTransactionLocked() async {
     if (appStateSettings["canShowTransactionActionButtonTip"] == true &&
-        selectedType != null) {
+        selectedType != null &&
+        selectedType != TransactionSpecialType.refund) {
       await openBottomSheet(
         context,
         fullSnap: true,
@@ -622,7 +644,7 @@ class _AddTransactionPageState extends State<AddTransactionPage>
         : null;
     bool paid = widget.transaction != null
         ? widget.transaction!.paid
-        : selectedType == null;
+        : selectedType == null || selectedType == TransactionSpecialType.refund;
     bool skipPaid = widget.transaction != null
         ? widget.transaction!.skipPaid
         : selectedType == null;
@@ -632,8 +654,11 @@ class _AddTransactionPageState extends State<AddTransactionPage>
         widget.transaction!.type != selectedType) {
       createdAnotherFutureTransaction = false;
 
-      if ([TransactionSpecialType.credit, TransactionSpecialType.debt]
-          .contains(selectedType)) {
+      if ([
+        TransactionSpecialType.credit,
+        TransactionSpecialType.debt,
+        TransactionSpecialType.refund
+      ].contains(selectedType)) {
         paid = true;
         skipPaid = false;
       } else {
@@ -1803,10 +1828,22 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                         }
                       }
                       
+                      // Only offer Refund for plain transactions
+                      bool showRefundTab = isAddedToLoanObjective == false &&
+                          selectedCategory?.categoryPk != "0" &&
+                          (selectedType == null ||
+                              selectedType == TransactionSpecialType.refund);
+
                       return IncomeExpenseTabSelector(
+                        // The tab controller length depends on this, so rebuild when it changes
+                        key: ValueKey(showRefundTab),
                         hasBorderRadius: false,
-                        onTabChanged: setSelectedIncome,
+                        onTabChanged: setSelectedIncomeFromTab,
                         initialTabIsIncome: selectedIncome,
+                        showRefundTab: showRefundTab,
+                        initialTabIsRefund:
+                            selectedType == TransactionSpecialType.refund,
+                        onRefundTabSelected: setSelectedRefundTab,
                         syncWithInitial: true,
                         color: categoryColor,
                         unselectedColor: Colors.black.withOpacity(0.2),
@@ -2179,7 +2216,9 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                 ),
                 AnimatedSizeSwitcher(
                   clipBehavior: Clip.none,
-                  child: widget.transaction != null && selectedType != null
+                  child: widget.transaction != null &&
+                          selectedType != null &&
+                          selectedType != TransactionSpecialType.refund
                       ? Container(
                           key: ValueKey(1),
                           padding: EdgeInsetsDirectional.only(start: 5),
@@ -3784,8 +3823,9 @@ class SelectTransactionTypePopup extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    for (TransactionSpecialType type
-                        in TransactionSpecialType.values)
+                    for (TransactionSpecialType type in TransactionSpecialType
+                        .values
+                        .where((type) => type != TransactionSpecialType.refund))
                       IgnorePointer(
                         child: TransactionEntryActionButton(
                           padding:
@@ -4554,7 +4594,9 @@ List<dynamic>
         TransactionSpecialType? transactionType, bool isAddedToLoanObjective) {
   List<dynamic> defaultList = [
     null,
-    ...TransactionSpecialType.values,
+    // Refund is chosen with its own tab, not as a type chip
+    ...TransactionSpecialType.values
+        .where((type) => type != TransactionSpecialType.refund),
     //"installments"
   ];
   if (isAddedToLoanObjective)

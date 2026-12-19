@@ -1257,6 +1257,7 @@
   "duplicate-budget": "重复预算",
   "monthly-expense": "月度支出",
   "currency-label": "货币标签",
-  "currency-label-description": "在钱包名称旁显示货币代码"
+  "currency-label-description": "在钱包名称旁显示货币代码",
+  "refund": "退款"
 }
 

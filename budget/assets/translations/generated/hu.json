@@ -1180,5 +1180,6 @@
   "import-warning": "Importálási figyelmeztetés",
   "import-warning-description": "Az importálás sikertelen lehet! Kérjük, győződjön meg arról, hogy egy érvényes Kashew [.sqlite] vagy [.sql] biztonsági mentési fájlt választott",
   "duplicate-budget-question": "Ismétlődő költségkeret?",
-  "duplicate-budget": "Ismétlődő költségvetés"
+  "duplicate-budget": "Ismétlődő költségvetés",
+  "refund": "Refund"
 }

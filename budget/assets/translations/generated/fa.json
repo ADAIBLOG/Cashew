@@ -1180,5 +1180,6 @@
   "import-warning": "هشدار واردات",
   "import-warning-description": "واردات ممکن است شکست بخورد! لطفاً مطمئن شوید که یک فایل پشتیبان معتبر بادام هندی [.sqlite] یا [.sql] را انتخاب کرده اید",
   "duplicate-budget-question": "بودجه تکراری؟",
-  "duplicate-budget": "بودجه تکراری"
+  "duplicate-budget": "بودجه تکراری",
+  "refund": "Refund"
 }

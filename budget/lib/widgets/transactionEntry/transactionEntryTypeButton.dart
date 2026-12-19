@@ -35,7 +35,9 @@ class TransactionEntryActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        if (transaction.type != null)
+        // A refund has nothing to pay or settle, so it gets no action button
+        if (transaction.type != null &&
+            transaction.type != TransactionSpecialType.refund)
           ActionButton(
             padding: padding,
             dealtWith: isTransactionActionDealtWith(transaction),
@@ -188,13 +190,16 @@ class TransactionEntryTypeButton extends StatelessWidget {
                           borderRadius:
                               BorderRadiusDirectional.all(Radius.circular(10))),
                       child: TextFont(
-                        text: getTransactionActionNameFromType(transaction),
+                        text: transaction.type == TransactionSpecialType.refund
+                            ? "refund".tr()
+                            : getTransactionActionNameFromType(transaction),
                         fontSize: 14,
                         textColor: getColor(context, "textLight"),
                       ),
                     ),
                   ),
                   onTap: () {
+                    if (transaction.type == TransactionSpecialType.refund) return;
                     openTransactionActionFromType(context, transaction);
                   },
                 ),

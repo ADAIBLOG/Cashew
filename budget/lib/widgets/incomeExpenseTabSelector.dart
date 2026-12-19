@@ -27,8 +27,14 @@ class IncomeExpenseTabSelector extends StatefulWidget {
   final bool hasBorderRadius;
   final Color? incomeIconColor;
   final Color? expenseIconColor;
+  // Optional third "Refund" tab. A refund is added to the account balance but is
+  // not counted as income.
+  final bool showRefundTab;
+  final bool initialTabIsRefund;
+  final Function()? onRefundTabSelected;
 
   IncomeExpenseTabSelector({
+    super.key,
     required this.onTabChanged,
     required this.initialTabIsIncome,
     this.color,
@@ -45,6 +51,9 @@ class IncomeExpenseTabSelector extends StatefulWidget {
     this.hasBorderRadius = true,
     this.incomeIconColor,
     this.expenseIconColor,
+    this.showRefundTab = false,
+    this.initialTabIsRefund = false,
+    this.onRefundTabSelected,
   });
 
   @override
@@ -56,27 +65,34 @@ class _IncomeExpenseTabSelectorState extends State<IncomeExpenseTabSelector>
     with SingleTickerProviderStateMixin {
   late TabController _incomeTabController;
   bool selectedIncome = false;
+  bool selectedRefund = false;
+
+  int get selectedIndex => selectedRefund ? 2 : (selectedIncome ? 1 : 0);
 
   @override
   void initState() {
     super.initState();
     selectedIncome = widget.initialTabIsIncome;
-    _incomeTabController = widget.tabController ??
+    selectedRefund = widget.showRefundTab && widget.initialTabIsRefund;
+    _incomeTabController = (widget.showRefundTab ? null : widget.tabController) ??
         TabController(
-          length: 2,
+          length: widget.showRefundTab ? 3 : 2,
           vsync: this,
-          initialIndex: selectedIncome ? 1 : 0,
+          initialIndex: selectedIndex,
         );
-    if (widget.tabController != null)
+    if (widget.tabController != null && widget.showRefundTab == false)
       _incomeTabController.addListener(onControllerTabSwitch);
   }
 
   @override
   void didUpdateWidget(covariant IncomeExpenseTabSelector oldWidget) {
     if (widget.syncWithInitial) {
-      _incomeTabController.animateTo(widget.initialTabIsIncome ? 1 : 0);
+      bool refund = widget.showRefundTab && widget.initialTabIsRefund;
+      _incomeTabController
+          .animateTo(refund ? 2 : (widget.initialTabIsIncome ? 1 : 0));
       setState(() {
         selectedIncome = widget.initialTabIsIncome;
+        selectedRefund = refund;
       });
     }
     super.didUpdateWidget(oldWidget);
@@ -90,8 +106,9 @@ class _IncomeExpenseTabSelectorState extends State<IncomeExpenseTabSelector>
 
   @override
   void dispose() {
-    if (widget.tabController == null) _incomeTabController.dispose();
-    if (widget.tabController != null)
+    if (widget.tabController == null || widget.showRefundTab)
+      _incomeTabController.dispose();
+    if (widget.tabController != null && widget.showRefundTab == false)
       _incomeTabController.removeListener(onControllerTabSwitch);
     super.dispose();
   }
@@ -132,9 +149,18 @@ class _IncomeExpenseTabSelectorState extends State<IncomeExpenseTabSelector>
           unselectedLabelColor: widget.unselectedLabelColor ??
               getColor(context, "black").withOpacity(0.3),
           onTap: (value) {
+            if (value == 2) {
+              setState(() {
+                selectedRefund = true;
+                selectedIncome = true;
+              });
+              widget.onRefundTabSelected?.call();
+              return;
+            }
             widget.onTabChanged(value == 1);
             setState(() {
               selectedIncome = value == 1;
+              selectedRefund = false;
             });
           },
           tabs: [
@@ -145,8 +171,10 @@ class _IncomeExpenseTabSelectorState extends State<IncomeExpenseTabSelector>
                 label: widget.expenseLabel,
                 isIncome: false,
                 customIcon: widget.expenseCustomIcon,
-                tabController: _incomeTabController,
+                tabController:
+                    widget.showRefundTab ? null : _incomeTabController,
                 customColor: widget.expenseIconColor,
+                isSelected: widget.showRefundTab ? selectedIndex == 0 : null,
               ),
             ),
             Tab(
@@ -156,10 +184,29 @@ class _IncomeExpenseTabSelectorState extends State<IncomeExpenseTabSelector>
                 label: widget.incomeLabel,
                 isIncome: true,
                 customIcon: widget.incomeCustomIcon,
-                tabController: _incomeTabController,
+                tabController:
+                    widget.showRefundTab ? null : _incomeTabController,
                 customColor: widget.incomeIconColor,
+                isSelected: widget.showRefundTab ? selectedIndex == 1 : null,
               ),
             ),
+            if (widget.showRefundTab)
+              Tab(
+                child: ExpenseIncomeSelectorLabel(
+                  selectedIncome: selectedIncome,
+                  showIcons: false,
+                  label: "refund".tr(),
+                  isIncome: true,
+                  customIcon: Icon(
+                    appStateSettings["outlinedIcons"]
+                        ? Icons.undo_outlined
+                        : Icons.undo_rounded,
+                    size: 19,
+                    color: getColor(context, "incomeAmount"),
+                  ),
+                  isSelected: selectedIndex == 2,
+                ),
+              ),
           ],
         ),
       ),
@@ -182,8 +229,11 @@ class ExpenseIncomeSelectorLabel extends StatelessWidget {
     this.customIcon,
     this.tabController,
     this.customColor,
+    this.isSelected,
     super.key,
   });
+  // When set, overrides the income/expense based selected state
+  final bool? isSelected;
   final bool selectedIncome;
   final bool showIcons;
   final String? label;
@@ -191,6 +241,11 @@ class ExpenseIncomeSelectorLabel extends StatelessWidget {
   final Widget? customIcon;
   final TabController? tabController;
   final Color? customColor;
+
+  bool get isSelectedTab =>
+      isSelected ??
+      ((isIncome && selectedIncome) ||
+          (isIncome == false && selectedIncome == false));
 
   @override
   Widget build(BuildContext context) {
@@ -203,10 +258,7 @@ class ExpenseIncomeSelectorLabel extends StatelessWidget {
             if (showIcons)
               AnimatedOpacity(
                 duration: Duration(milliseconds: 300),
-                opacity: (isIncome && selectedIncome) ||
-                        (isIncome == false && selectedIncome == false)
-                    ? 1
-                    : 0.5,
+                opacity: isSelectedTab ? 1 : 0.5,
                 child: IncomeOutcomeArrow(
                   width: 19,
                   isIncome: isIncome,
@@ -239,10 +291,7 @@ class ExpenseIncomeSelectorLabel extends StatelessWidget {
     return tabController == null
         ? AnimatedOpacity(
             duration: Duration(milliseconds: 300),
-            opacity: (isIncome && selectedIncome) ||
-                    (isIncome == false && selectedIncome == false)
-                ? 1
-                : 0.5,
+            opacity: isSelectedTab ? 1 : 0.5,
             child: content,
           )
         : AnimatedBuilder(
