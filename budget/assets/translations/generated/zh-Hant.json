@@ -1209,5 +1209,11 @@
   "import-warning-description": "導入可能會失敗！請確保您選擇了有效的 Kashew [.sqlite] 或 [.sql] 備份文件",
   "duplicate-budget-question": "預算重複？",
   "duplicate-budget": "重複預算",
-  "refund": "退款"
+  "refund": "退款",
+  "app-icon": "應用程式圖示",
+  "app-icon-description": "變更主畫面上顯示的圖示",
+  "icon-white": "白色",
+  "icon-black": "黑色（OLED）",
+  "icon-style-rings": "圓環",
+  "icon-style-ledger": "帳本"
 }

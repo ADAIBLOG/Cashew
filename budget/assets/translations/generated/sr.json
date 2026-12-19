@@ -1181,5 +1181,11 @@
   "import-warning-description": "Увоз можда неће успети! Уверите се да сте изабрали важећу датотеку резервне копије Цасхев [.склите] или [.скл]",
   "duplicate-budget-question": "Дупликат буџета?",
   "duplicate-budget": "Дупликат буџета",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

@@ -1181,5 +1181,11 @@
   "import-warning-description": "A importação pode falhar! Certifique-se de ter selecionado um arquivo de backup válido do Kashew [.sqlite] ou [.sql]",
   "duplicate-budget-question": "Orçamento duplicado?",
   "duplicate-budget": "Orçamento duplicado",
-  "refund": "Reembolso"
+  "refund": "Reembolso",
+  "app-icon": "Ícone do aplicativo",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Branco",
+  "icon-black": "Preto (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

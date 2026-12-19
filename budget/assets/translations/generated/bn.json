@@ -1181,5 +1181,11 @@
   "import-warning-description": "আমদানি ব্যর্থ হতে পারে! আপনি একটি বৈধ কাজু [.sqlite] বা [.sql] ব্যাকআপ ফাইল নির্বাচন করেছেন তা নিশ্চিত করুন",
   "duplicate-budget-question": "ডুপ্লিকেট বাজেট?",
   "duplicate-budget": "ডুপ্লিকেট বাজেট",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

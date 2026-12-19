@@ -1181,5 +1181,11 @@
   "import-warning-description": "Der Import schlägt möglicherweise fehl! Bitte stelle sicher, dass du eine gültige Kashew-Sicherungsdatei [.sqlite] oder [.sql] ausgewählt hast",
   "duplicate-budget-question": "Doppeltes Budget?",
   "duplicate-budget": "Doppeltes Budget",
-  "refund": "Erstattung"
+  "refund": "Erstattung",
+  "app-icon": "App-Symbol",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Weiß",
+  "icon-black": "Schwarz (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

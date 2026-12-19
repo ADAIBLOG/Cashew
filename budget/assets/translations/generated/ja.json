@@ -1181,5 +1181,11 @@
   "import-warning-description": "インポートが失敗する可能性があります。有効な Kashew [.sqlite] または [.sql] バックアップ ファイルを選択していることを確認してください。",
   "duplicate-budget-question": "予算が重複していますか?",
   "duplicate-budget": "予算の重複",
-  "refund": "返金"
+  "refund": "返金",
+  "app-icon": "アプリアイコン",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "ホワイト",
+  "icon-black": "ブラック（OLED）",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

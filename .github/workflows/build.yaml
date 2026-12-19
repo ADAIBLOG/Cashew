@@ -49,11 +49,6 @@ jobs:
           cd budget
           dart run build_runner build --delete-conflicting-outputs
 
-      - name: Generate app icons
-        run: |
-          cd budget
-          dart run flutter_launcher_icons
-
       # Gradle's signer needs a keystore file on disk, so decode the secret into
       # the runner's temp dir (outside the workspace, never uploaded or committed).
       - name: Decode keystore

@@ -1181,5 +1181,11 @@
   "import-warning-description": "Quá trình nhập có thể thất bại! Vui lòng đảm bảo rằng bạn đã chọn tệp sao lưu Kashew [.sqlite] hoặc [.sql] hợp lệ",
   "duplicate-budget-question": "Nhân đôi ngân sách?",
   "duplicate-budget": "Nhân đôi ngân sách",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

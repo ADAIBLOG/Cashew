@@ -1181,5 +1181,11 @@
   "import-warning-description": "Import może się nie powieść! Upewnij się, że wybrałeś odpowiedni rodzaj kopii zapasowej Kashew [.sqlite] lub [.sql]",
   "duplicate-budget-question": "Zduplikowany budżet?",
   "duplicate-budget": "Duplikat budżetu",
-  "refund": "Zwrot"
+  "refund": "Zwrot",
+  "app-icon": "Ikona aplikacji",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Biały",
+  "icon-black": "Czarny (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

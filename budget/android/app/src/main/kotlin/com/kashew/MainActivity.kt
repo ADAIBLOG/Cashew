@@ -2,6 +2,7 @@ package com.kashew
 
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -13,6 +14,14 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
     private val notificationChannel = "com.kashew/notification_listener"
+    private val appIconChannel = "com.kashew/app_icon"
+    // Launcher aliases declared in AndroidManifest.xml, keyed by the name used in Dart
+    private val iconAliases = mapOf(
+        "white" to "IconWhite",
+        "black" to "IconBlack",
+        "ledger-white" to "IconLedgerWhite",
+        "ledger-black" to "IconLedgerBlack",
+    )
 
     private var pendingTransactionPayload: String? = null
 
@@ -42,9 +51,63 @@ class MainActivity : FlutterFragmentActivity() {
         MethodChannel(messenger, notificationChannel).invokeMethod("onTransactionPayload", payload)
     }
 
+    private fun aliasComponent(alias: String) = ComponentName(packageName, "$packageName.$alias")
+
+    private fun getCurrentAppIcon(): String {
+        for ((name, alias) in iconAliases) {
+            val state = packageManager.getComponentEnabledSetting(aliasComponent(alias))
+            val enabled = state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+                (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && name == "white")
+            if (enabled) return name
+        }
+        return "white"
+    }
+
+    // Enable the chosen launcher alias first, then disable the others, so the app is
+    // never left without a launcher icon
+    private fun setAppIcon(name: String): Boolean {
+        return try {
+            packageManager.setComponentEnabledSetting(
+                aliasComponent(iconAliases.getValue(name)),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+            for ((other, alias) in iconAliases) {
+                if (other == name) continue
+                packageManager.setComponentEnabledSetting(
+                    aliasComponent(alias),
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+            }
+            true
+        } catch (e: Exception) {
+            Log.e("KashewIcon", "Failed to switch app icon", e)
+            false
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         binaryMessenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            appIconChannel,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getAppIcon" -> result.success(getCurrentAppIcon())
+                "setAppIcon" -> {
+                    val name = call.argument<String>("icon")
+                    if (name == null || !iconAliases.containsKey(name)) {
+                        result.error("bad_icon", "Unknown icon: $name", null)
+                    } else {
+                        result.success(setAppIcon(name))
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
+
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             notificationChannel,

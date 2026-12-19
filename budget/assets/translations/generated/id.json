@@ -1181,5 +1181,11 @@
   "import-warning-description": "Impor mungkin gagal! Pastikan Anda telah memilih file cadangan Mete [.sqlite] atau [.sql] yang valid",
   "duplicate-budget-question": "Anggaran Duplikat?",
   "duplicate-budget": "Anggaran Duplikat",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

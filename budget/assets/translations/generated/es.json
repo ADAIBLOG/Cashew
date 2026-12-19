@@ -1181,5 +1181,11 @@
   "import-warning-description": "¡La importación puede fallar! Asegúrese de haber seleccionado un archivo de copia de seguridad de anacardo [.sqlite] o [.sql] válido",
   "duplicate-budget-question": "¿Presupuesto duplicado?",
   "duplicate-budget": "Presupuesto duplicado",
-  "refund": "Reembolso"
+  "refund": "Reembolso",
+  "app-icon": "Icono de la aplicación",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Blanco",
+  "icon-black": "Negro (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

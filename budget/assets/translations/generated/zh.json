@@ -1258,6 +1258,11 @@
   "monthly-expense": "月度支出",
   "currency-label": "货币标签",
   "currency-label-description": "在钱包名称旁显示货币代码",
-  "refund": "退款"
+  "refund": "退款",
+  "app-icon": "应用图标",
+  "app-icon-description": "更改主屏幕上显示的图标",
+  "icon-white": "白色",
+  "icon-black": "黑色（OLED）",
+  "icon-style-rings": "圆环",
+  "icon-style-ledger": "账本"
 }
-

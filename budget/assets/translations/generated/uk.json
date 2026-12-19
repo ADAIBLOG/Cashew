@@ -1181,5 +1181,11 @@
   "import-warning-description": "Імпорт може не вдатися! Переконайтеся, що ви вибрали дійсний файл резервної копії Kashew [.sqlite] або [.sql]",
   "duplicate-budget-question": "Дубльований бюджет?",
   "duplicate-budget": "Дубльований бюджет",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

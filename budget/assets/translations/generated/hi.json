@@ -1181,5 +1181,11 @@
   "import-warning-description": "आयात विफल हो सकता है! कृपया सुनिश्चित करें कि आपने वैध काजू [.sqlite] या [.sql] बैकअप फ़ाइल का चयन किया है",
   "duplicate-budget-question": "डुप्लीकेट बजट?",
   "duplicate-budget": "डुप्लीकेट बजट",
-  "refund": "रिफंड"
+  "refund": "रिफंड",
+  "app-icon": "ऐप आइकन",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "सफ़ेद",
+  "icon-black": "काला (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

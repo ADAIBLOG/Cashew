@@ -620,6 +620,7 @@ class MoreOptionsPagePreferences extends StatelessWidget {
         HeaderHeightSetting(),
         OutlinedIconsSetting(),
         FontPickerSetting(),
+        AppIconSetting(),
         AppAnimationSetting(),
         CountingNumberAnimationSetting(),
         IncreaseTextContrastSetting(),
@@ -1008,6 +1009,72 @@ class SubcategoryColorFollowsMainSetting extends StatelessWidget {
       icon: appStateSettings["outlinedIcons"]
           ? Icons.palette_outlined
           : Icons.palette_rounded,
+    );
+  }
+}
+
+// Lets the user switch the launcher icon (Android only). The native side enables
+// one of the launcher aliases declared in AndroidManifest.xml.
+class AppIconSetting extends StatefulWidget {
+  const AppIconSetting({super.key});
+
+  @override
+  State<AppIconSetting> createState() => _AppIconSettingState();
+}
+
+class _AppIconSettingState extends State<AppIconSetting> {
+  static const MethodChannel _channel = MethodChannel('com.kashew/app_icon');
+  String? currentIcon;
+
+  @override
+  void initState() {
+    super.initState();
+    loadCurrentIcon();
+  }
+
+  Future<void> loadCurrentIcon() async {
+    if (getPlatform() != PlatformOS.isAndroid) return;
+    try {
+      String? icon = await _channel.invokeMethod<String>('getAppIcon');
+      if (mounted) setState(() => currentIcon = icon ?? "white");
+    } catch (e) {
+      print("Could not read the app icon: " + e.toString());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (getPlatform() != PlatformOS.isAndroid || currentIcon == null) {
+      return SizedBox.shrink();
+    }
+    return SettingsContainerDropdown(
+      key: ValueKey(currentIcon),
+      title: "app-icon".tr(),
+      description: "app-icon-description".tr(),
+      icon: appStateSettings["outlinedIcons"]
+          ? Icons.apps_outlined
+          : Icons.apps_rounded,
+      initial: currentIcon!,
+      items: ["white", "black", "ledger-white", "ledger-black"],
+      getLabel: (item) {
+        bool ledger = item.startsWith("ledger-");
+        String color = ledger ? item.substring(7) : item;
+        return (ledger ? "icon-style-ledger" : "icon-style-rings").tr() +
+            " · " +
+            ("icon-" + color).tr();
+      },
+      onChanged: (value) async {
+        bool? success;
+        try {
+          success =
+              await _channel.invokeMethod<bool>('setAppIcon', {"icon": value});
+        } catch (e) {
+          print("Could not change the app icon: " + e.toString());
+        }
+        if (success == true && mounted) {
+          setState(() => currentIcon = value);
+        }
+      },
     );
   }
 }

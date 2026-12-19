@@ -1181,5 +1181,11 @@
   "import-warning-description": "הייבוא ​​עלול להיכשל! אנא ודא שבחרת בקובץ גיבוי קשיו [.sqlite] או [.sql] חוקי",
   "duplicate-budget-question": "לשכפל תקציב?",
   "duplicate-budget": "שכפול תקציב",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

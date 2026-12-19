@@ -604,5 +604,11 @@
   "import-warning-description": "Invoer kan misluk! Maak asseblief seker dat jy 'n geldige Kashew [.sqlite] of [.sql] rugsteunlêer gekies het",
   "duplicate-budget-question": "Duplikaat begroting?",
   "duplicate-budget": "Duplikaat begroting",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

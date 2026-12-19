@@ -1181,5 +1181,11 @@
   "import-warning-description": "Az importálás sikertelen lehet! Kérjük, győződjön meg arról, hogy egy érvényes Kashew [.sqlite] vagy [.sql] biztonsági mentési fájlt választott",
   "duplicate-budget-question": "Ismétlődő költségkeret?",
   "duplicate-budget": "Ismétlődő költségvetés",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

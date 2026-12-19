@@ -1181,5 +1181,11 @@
   "import-warning-description": "Tuonti voi epäonnistua! Varmista, että olet valinnut kelvollisen Kashew-[.sqlite]- tai [.sql]-varmuuskopiotiedoston",
   "duplicate-budget-question": "Päällekkäinen budjetti?",
   "duplicate-budget": "Päällekkäinen budjetti",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

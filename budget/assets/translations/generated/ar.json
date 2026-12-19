@@ -1181,5 +1181,11 @@
   "import-warning-description": "قد يفشل الاستيراد! الرجاء التأكد من تحديد ملف نسخة احتياطية صالح لـ Kashew [.sqlite] أو [.sql].",
   "duplicate-budget-question": "ميزانية مكررة؟",
   "duplicate-budget": "ميزانية مكررة",
-  "refund": "استرداد"
+  "refund": "استرداد",
+  "app-icon": "أيقونة التطبيق",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "أبيض",
+  "icon-black": "أسود (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

@@ -1181,5 +1181,11 @@
   "import-warning-description": "가져오기가 실패할 수 있습니다! 유효한 캐슈 [.sqlite] 또는 [.sql] 백업 파일을 선택했는지 확인하십시오.",
   "duplicate-budget-question": "예산이 중복되나요?",
   "duplicate-budget": "중복 예산",
-  "refund": "환불"
+  "refund": "환불",
+  "app-icon": "앱 아이콘",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "화이트",
+  "icon-black": "블랙 (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

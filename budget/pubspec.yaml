@@ -96,14 +96,14 @@ flutter_icons:
   android: true
   ios: false
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#5B3FE0"
+  adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/icon/icon-foreground.png"
   adaptive_icon_foreground_inset: 22.0
   min_sdk_android: 21
   web:
     generate: true
     image_path: "assets/icon/icon-web.png"
-    background_color: "#5B3FE0"
+    background_color: "#FFFFFF"
     theme_color: "#5f85c2"
 
 dev_dependencies:

@@ -1181,5 +1181,11 @@
   "import-warning-description": "Import může selhat! Ujistěte se, že jste vybrali platný záložní soubor kešu [.sqlite] nebo [.sql]",
   "duplicate-budget-question": "Duplicitní rozpočet?",
   "duplicate-budget": "Duplicitní rozpočet",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

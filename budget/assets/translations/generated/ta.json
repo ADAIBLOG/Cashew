@@ -1181,5 +1181,11 @@
   "import-warning-description": "இறக்குமதி தோல்வியடையலாம்! சரியான முந்திரி [.sqlite] அல்லது [.sql] காப்புப் பிரதி கோப்பைத் தேர்ந்தெடுத்துள்ளீர்கள் என்பதை உறுதிப்படுத்திக் கொள்ளவும்",
   "duplicate-budget-question": "நகல் பட்ஜெட்?",
   "duplicate-budget": "நகல் பட்ஜெட்",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

@@ -1181,5 +1181,11 @@
   "import-warning-description": "దిగుమతి విఫలం కావచ్చు! దయచేసి మీరు చెల్లుబాటు అయ్యే జీడిపప్పు [.sqlite] లేదా [.sql] బ్యాకప్ ఫైల్‌ని ఎంచుకున్నారని నిర్ధారించుకోండి.",
   "duplicate-budget-question": "డూప్లికేట్ బడ్జెట్?",
   "duplicate-budget": "డూప్లికేట్ బడ్జెట్",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

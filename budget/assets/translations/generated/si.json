@@ -165,5 +165,11 @@
   "income-and-expenses": "ආදායම සහ වියදම්",
   "spending-graph": "වියදම් ප්‍රස්ථාරය",
   "select-budget": "අයවැය තෝරන්න",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

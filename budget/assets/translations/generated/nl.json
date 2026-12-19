@@ -1181,5 +1181,11 @@
   "import-warning-description": "Het importeren mislukt mogelijk! Zorg ervoor dat u een geldig Kashew-back-upbestand [.sqlite] of [.sql] hebt geselecteerd",
   "duplicate-budget-question": "Dubbele begroting?",
   "duplicate-budget": "Dubbele begroting",
-  "refund": "Terugbetaling"
+  "refund": "Terugbetaling",
+  "app-icon": "App-pictogram",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Wit",
+  "icon-black": "Zwart (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

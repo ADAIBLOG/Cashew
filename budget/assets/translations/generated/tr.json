@@ -1181,5 +1181,11 @@
   "import-warning-description": "İçe aktarma başarısız olabilir! Lütfen geçerli bir Kaju [.sqlite] veya [.sql] yedekleme dosyası seçtiğinizden emin olun.",
   "duplicate-budget-question": "Yinelenen Bütçe mi?",
   "duplicate-budget": "Yinelenen Bütçe",
-  "refund": "İade"
+  "refund": "İade",
+  "app-icon": "Uygulama simgesi",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "Beyaz",
+  "icon-black": "Siyah (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }

@@ -1181,5 +1181,11 @@
   "import-warning-description": "Import môže zlyhať! Uistite sa, že ste vybrali platný záložný súbor Kashew [.sqlite] alebo [.sql]",
   "duplicate-budget-question": "Duplicitný rozpočet?",
   "duplicate-budget": "Duplicitný rozpočet",
-  "refund": "Refund"
+  "refund": "Refund",
+  "app-icon": "App Icon",
+  "app-icon-description": "Change the icon shown on your home screen",
+  "icon-white": "White",
+  "icon-black": "Black (OLED)",
+  "icon-style-rings": "Rings",
+  "icon-style-ledger": "Ledger"
 }
