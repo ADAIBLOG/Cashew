@@ -1,9 +1,9 @@
 name: Kashew
 
+# Run it manually from the Actions tab.
+# - Run from main: publishes a GitHub Release (tag v<version> from pubspec.yaml)
+# - Run from any other branch: only uploads the APKs as a workflow artifact
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
     inputs:
       reason:
@@ -76,14 +76,6 @@ jobs:
           echo "VERSION=${VERSION}" >> "${GITHUB_ENV}"
           echo "BUILD_NUMBER=$(( MAJOR * 10000 + MINOR * 100 + PATCH ))" >> "${GITHUB_ENV}"
 
-      - name: Check tag matches pubspec version
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
-            echo "Error: tag ${GITHUB_REF_NAME} does not match pubspec version v${VERSION}"
-            exit 1
-          fi
-
       # One build, one APK per ABI: arm64-v8a (v8) and armeabi-v7a (v7)
       - name: Build signed release APKs (arm64-v8a and armeabi-v7a)
         run: |
@@ -109,10 +101,14 @@ jobs:
           path: budget/build/app/outputs/flutter-apk/kashew-*.apk
           retention-days: 30
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Only when run from main
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: Kashew ${{ env.VERSION }}
           files: budget/build/app/outputs/flutter-apk/kashew-*.apk
           generate_release_notes: true
 
