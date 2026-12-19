@@ -104,7 +104,7 @@ class MoreActionsPageState extends State<MoreActionsPage> {
                   : Icons.info_rounded,
               size: 24,
             ),
-            tooltip: "about-cashew".tr(),
+            tooltip: "about-app".tr(namedArgs: {"app": "app-name".tr()}),
           ),
         ],
         listWidgets: [
@@ -146,7 +146,7 @@ class MorePages extends StatelessWidget {
                                       : Icons.info_rounded,
                                   size: 24,
                                 ),
-                                tooltip: "about-cashew".tr(),
+                                tooltip: "about-app".tr(namedArgs: {"app": "app-name".tr()}),
                               ),
                             ]
                           : null,
@@ -482,7 +482,7 @@ class SettingsPageContent extends StatelessWidget {
               : Icons.home_rounded,
         ),
         
-        // 添加通知和通知交易按钮，保持与编辑主页相同的UI格局
+        // Add notification and notification transaction buttons, keeping the same UI layout as the edit home page
         notificationsGlobalEnabled
             ? SettingsContainerOpenPage(
                 openPage: NotificationsPage(),
@@ -493,7 +493,7 @@ class SettingsPageContent extends StatelessWidget {
               )
             : SizedBox.shrink(),
             
-        // 添加通知交易设置入口
+        // Add notification transaction settings entry
         SettingsContainerOpenPage(
             openPage: AutoTransactionsPageEmail(),
             title: "notification-transactions".tr(),

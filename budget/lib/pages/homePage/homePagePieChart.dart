@@ -312,7 +312,7 @@ class _PieChartHomeAndCategorySummaryState
   bool expandCategorySelection = false;
   bool showAllSubcategories = appStateSettings["showAllSubcategories"];
 
-  // 缓存 stream，避免设置开关触发的全量重建导致重复订阅数据库
+  // Cache the stream to avoid duplicate database subscriptions caused by full rebuilds triggered by settings toggles
   late final Stream<List<TransactionWallet>> _pinnedWalletsStream =
       database.getAllPinnedWallets(HomePageWidgetDisplay.PieChart).$1;
   Stream<List<CategoryWithTotal>>? _totalSpentStream;
@@ -519,7 +519,7 @@ class _PieChartHomeAndCategorySummaryState
 
                 if (selectedCategory != null &&
                     selectedCategory!.mainCategoryPk != null) {
-                  // 选中的是小分类：直接展示该小分类自身的占比与记录
+                  // A subcategory is selected: show that subcategory's own share and records directly
                   CategoryWithTotal? subcategoryWithTotal;
                   for (CategoryWithTotal categoryWithTotal in snapshot.data!) {
                     if (categoryWithTotal.category.categoryPk ==
@@ -533,7 +533,7 @@ class _PieChartHomeAndCategorySummaryState
                         isSubcategorySelection: true);
                   }
                 } else {
-                  // 选中的是大分类：展示大分类及其子分类
+                  // A main category is selected: show the main category and its subcategories
                   for (CategoryWithTotal categoryWithTotal in snapshot.data!) {
                     if (selectedCategory?.categoryPk ==
                         categoryWithTotal.category.categoryPk) {

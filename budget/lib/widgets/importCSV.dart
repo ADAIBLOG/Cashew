@@ -236,15 +236,6 @@ class _ImportCSVState extends State<ImportCSV> {
         context,
         PopupFramework(
           hasPadding: false,
-          outsideExtraWidget: appStateSettings["showFAQAndHelpLink"] == true
-              ? OutsideExtraWidgetIconButton(
-                  iconData: appStateSettings["outlinedIcons"]
-                      ? Icons.live_help_outlined
-                      : Icons.live_help_rounded,
-                  onPressed: () => openUrl(
-                      "https://cashewapp.web.app/faq.html#import-csv-data"),
-                )
-              : null,
           title: "assign-columns".tr(),
           subtitle: (fileContents.length - 1).toString() +
               " " +
@@ -583,7 +574,7 @@ class _ImportCSVState extends State<ImportCSV> {
   }
 
   Future<String?> fetchDataFromCsvUrl(String? csvUrl) async {
-    throw ("从URL导入CSV功能已被禁用");
+    throw ("Importing CSV from a URL is disabled");
   }
 
   @override
@@ -799,7 +790,7 @@ Future saveSampleCSV({required BuildContext boxContext}) async {
       "",
     ]);
     String csv = ListToCsvConverter().convert(csvData);
-    String fileName = "cashew-import-template" +
+    String fileName = "kashew-import-template" +
         DateTime.now().millisecondsSinceEpoch.toString() +
         ".csv";
     return saveCSV(boxContext: boxContext, csv: csv, fileName: fileName);

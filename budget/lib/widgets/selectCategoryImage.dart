@@ -361,7 +361,7 @@ class _SuggestIconPopupState extends State<SuggestIconPopup> {
           Button(
             label: "submit".tr(),
             onTap: () async {
-              // 移除图标反馈功能
+              // Removed icon feedback feature
               popRoute(context);
             },
             disabled: _feedbackController.text == "",

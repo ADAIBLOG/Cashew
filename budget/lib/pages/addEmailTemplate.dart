@@ -47,7 +47,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           : widget.scannerTemplate!.walletFk;
       selectedName = widget.scannerTemplate!.templateName;
       selectedSubject = widget.scannerTemplate!.contains;
-      // 加载已有的默认类别（"-1" 表示未设置）
+      // Load the existing default category ("-1" means not set)
       if (widget.scannerTemplate!.defaultCategoryFk != "-1") {
         Future.delayed(Duration.zero, () async {
           TransactionCategory? getSelectedCategory = await database
@@ -56,7 +56,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           if (mounted) {
             setState(() {
               selectedCategory = getSelectedCategory;
-              // 若默认类别是子分类，则展开其所属主分类
+              // If the default category is a subcategory, expand its parent main category
               if (getSelectedCategory?.mainCategoryPk != null) {
                 expandedMainCategoryFk = getSelectedCategory!.mainCategoryPk;
               }
@@ -76,7 +76,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
   determineBottomButton() {
     bool canAdd = true;
     
-    // 简化验证逻辑：只需要模板名称和主题文本
+    // Simplified validation: only the template name and subject text are required
     if (selectedName == null || selectedName!.trim() == "") {
       canAdd = false;
     }
@@ -99,7 +99,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
       insert: widget.scannerTemplate == null,
       createTemplate(),
     );
-    // 移除未定义的方法调用
+    // Removed undefined method call
     popRoute(context);
   }
 
@@ -112,14 +112,14 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           ? widget.scannerTemplate!.dateCreated
           : DateTime.now(),
       dateTimeModified: null,
-      // 金额相关字段设为"auto"，表示使用自动识别
+      // Amount-related fields are set to "auto", meaning automatic recognition is used
       amountTransactionAfter: "auto",
       amountTransactionBefore: "auto",
       contains: selectedSubject ?? "",
-      // 默认类别：未选择（手动选择）时为 "-1"
+      // Default category: "-1" when not selected (manual selection)
       defaultCategoryFk: selectedCategory?.categoryPk ?? "-1",
       templateName: selectedName ?? "",
-      // 标题相关参数设为空字符串
+      // Title-related parameters are set to empty strings
       titleTransactionAfter: "",
       titleTransactionBefore: "",
       walletFk: selectedWalletPk ?? "-1",
@@ -161,7 +161,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
         },
         listWidgets: [
           Container(height: 10),
-          // 模板名称输入
+          // Template name input
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
             child: TextInput(
@@ -183,7 +183,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           ),
           SizedBox(height: 20),
           
-          // 主题文本输入 - 用于识别交易的关键词
+          // Subject text input - keywords used to identify the transaction
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
             child: TextInput(
@@ -203,7 +203,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           ),
           SizedBox(height: 20),
           
-          // 账户选择
+          // Account selection
           SelectChips(
             wrapped: false,
             extraWidgetBeforeSticky: true,
@@ -256,7 +256,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           ),
           SizedBox(height: 20),
 
-          // 默认类别选择（可选）- 识别失败时的兜底类别
+          // Default category selection (optional) - fallback category when recognition fails
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
             child: Column(
@@ -304,7 +304,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
                                 selectedCategory = null;
                                 expandedMainCategoryFk = null;
                               } else {
-                                // 再次点击已展开的主分类则收起
+                                // Tapping an already expanded main category collapses it
                                 if (expandedMainCategoryFk ==
                                     category.categoryPk) {
                                   expandedMainCategoryFk = null;
@@ -343,7 +343,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
                             ),
                           ),
                         ),
-                        // 点击主分类后，在下方以同样的 chips 形式展示其子分类供选择
+                        // After tapping a main category, show its subcategories below as chips for selection
                         if (expandedMainCategoryFk != null)
                           StreamBuilder<List<TransactionCategory>>(
                             stream: database.watchAllCategories(
@@ -407,7 +407,7 @@ class _AddEmailTemplateState extends State<AddEmailTemplate> {
           ),
           SizedBox(height: 20),
           
-          // 说明信息
+          // Description info
           Padding(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
             child: Column(

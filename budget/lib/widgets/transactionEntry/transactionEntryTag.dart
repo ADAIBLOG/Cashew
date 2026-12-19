@@ -59,7 +59,7 @@ class TransactionEntryTag extends StatelessWidget {
             showAccountTag &&
                 appStateSettings["showAccountLabelTagInTransactionEntry"] ==
                     true, //0
-            // 有子分类时显示子分类标签；无子分类但有标题时显示主分类标签
+            // Show the subcategory tag when there is a subcategory; show the main category tag when there is no subcategory but there is a title
             transaction.subCategoryFk != null ||
                 (transaction.subCategoryFk == null &&
                     transaction.name.toString().trim() != ""), //1
@@ -77,7 +77,7 @@ class TransactionEntryTag extends StatelessWidget {
               if (subCategory != null) {
                 return SubCategoryTag(category: subCategory!);
               } else if (transaction.subCategoryFk == null) {
-                // 主分类标签
+                // Main category tag
                 if (category != null) {
                   return SubCategoryTag(category: category!);
                 }
@@ -242,7 +242,7 @@ class WalletBalanceAfterTransactionTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 与账户标签胶囊样式一致，独立显示交易后的账户余额
+    // Same capsule style as the account tag; shows the account balance after the transaction on its own
     return Padding(
       padding: const EdgeInsetsDirectional.only(start: 3),
       child: Container(
@@ -279,7 +279,7 @@ class WalletBalanceAfterCreditDebtTag extends StatefulWidget {
 
 class _WalletBalanceAfterCreditDebtTagState
     extends State<WalletBalanceAfterCreditDebtTag> {
-  // 当前账户总余额（未结清借贷计入其中）
+  // Current total account balance (unsettled loans included)
   late Stream<double?> _totalBalanceStream = database
       .watchTotalOfWalletNoConversion(widget.transaction.walletFk);
 
@@ -306,9 +306,9 @@ class _WalletBalanceAfterCreditDebtTagState
           return const SizedBox.shrink();
         }
         double totalBalance = snapshot.data ?? 0;
-        // 借出（credit）：amount 为负，收回后余额增加 → 总额 - amount；
-        // 借入（debt）：amount 为正，归还后余额减少 → 总额 - amount。
-        // 两种情况下“结清后的账户余额”都等于 当前总额 - 该笔金额。
+        // Lent (credit): amount is negative, balance increases once repaid -> total - amount;
+        // Borrowed (debt): amount is positive, balance decreases once repaid -> total - amount.
+        // In both cases the "account balance after settlement" equals current total - this amount.
         double balanceAfter = totalBalance - widget.transaction.amount;
         String moneyText = convertToMoney(
           allWallets,
@@ -625,10 +625,10 @@ class WalletBalanceAfterTransactionText extends StatefulWidget {
 
 class _WalletBalanceAfterTransactionTextState
     extends State<WalletBalanceAfterTransactionText> {
-  // 当前账户总余额（含余额校正）
+  // Current total account balance (including balance corrections)
   late Stream<double?> _totalBalanceStream = database
       .watchTotalOfWalletNoConversion(widget.transaction.walletFk);
-  // 该笔交易发生之后的净交易额
+  // Net transaction amount after this transaction
   late Stream<double?> _transactionsAfterStream = database
       .watchTotalOfWalletNoConversion(
     widget.transaction.walletFk,
@@ -662,16 +662,16 @@ class _WalletBalanceAfterTransactionTextState
         return StreamBuilder<double?>(
           stream: _transactionsAfterStream,
           builder: (context, snapshotAfter) {
-            // 等待首个数据到达，避免初始布局跳动
+            // Wait for the first data to arrive to avoid initial layout jumping
             if (snapshotTotal.connectionState == ConnectionState.waiting ||
                 snapshotAfter.connectionState == ConnectionState.waiting) {
               return const SizedBox.shrink();
             }
-            // 注意：查询无结果时流会发出 null（表示金额为 0），
-            // 不能使用 hasData 判断，否则最新一笔交易（之后无交易）将永远不显示余额
+            // Note: when the query has no results the stream emits null (meaning amount 0),
+            // so hasData cannot be used for the check, otherwise the latest transaction (with no later transactions) would never show its balance
             double totalBalance = snapshotTotal.data ?? 0;
             double transactionsAfter = snapshotAfter.data ?? 0;
-            // 该笔交易发生后的账户剩余余额
+            // Remaining account balance after this transaction
             double remainingBalance = totalBalance - transactionsAfter;
             String moneyText = convertToMoney(
               allWallets,

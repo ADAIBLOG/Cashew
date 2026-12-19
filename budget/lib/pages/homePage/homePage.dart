@@ -455,7 +455,7 @@ class _HomePageRatingBoxState extends State<HomePageRatingBox> {
       hidden = true;
     });
     updateSettings("openedStoreRating", true, updateGlobalState: true);
-    // 移除应用商店评价功能
+    // Removed app store review feature
   }
 
   @override
@@ -470,7 +470,7 @@ class _HomePageRatingBoxState extends State<HomePageRatingBox> {
               key: ValueKey(2),
               padding: const EdgeInsetsDirectional.only(bottom: 13),
               child: Container(
-                // 移除评分请求框组件（评价功能已移除）
+                // Removed rating request widget (review feature removed)
               ),
             ),
     );

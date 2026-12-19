@@ -49,14 +49,14 @@ class RecentlyAddedTransactionInfo {
   bool isRunningAnimation = false;
 
   void triggerAnimation() {
-    // 创建一个新的实例来更新value，这样ValueNotifier才会检测到变化
+    // Create a new instance to update value so that ValueNotifier detects the change
     RecentlyAddedTransactionInfo startInfo =
         RecentlyAddedTransactionInfo(transactionPk, false);
     startInfo.isRunningAnimation = true;
     recentlyAddedTransactionInfo.value = startInfo;
     
     Future.delayed(Duration(milliseconds: 100), () {
-      // 创建一个新的实例来更新value，这样ValueNotifier才会检测到变化
+      // Create a new instance to update value so that ValueNotifier detects the change
       recentlyAddedTransactionInfo.value = RecentlyAddedTransactionInfo(
         transactionPk,
         false, // shouldAnimate
@@ -148,10 +148,10 @@ class TransactionEntry extends StatelessWidget {
   void selectTransaction(
       Transaction transaction, bool selected, bool isSwiping) {
     if (allowSelect == false) return;
-    // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+    // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
     Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
     
-    // 确保对应的listID键存在
+    // Ensure the corresponding listID key exists
     if (newSelectedID[listID ?? "0"] == null) {
       newSelectedID[listID ?? "0"] = [];
     }
@@ -164,7 +164,7 @@ class TransactionEntry extends StatelessWidget {
       if (isSwiping) selectingTransactionsActive = -1;
     }
     
-    // 修改value属性，ValueNotifier会自动触发notifyListeners
+    // Modify the value property; ValueNotifier triggers notifyListeners automatically
     globalSelectedID.value = newSelectedID;
 
     if (onSelected != null) onSelected!(transaction, selected);
@@ -429,9 +429,9 @@ class TransactionEntry extends StatelessWidget {
         transaction: transaction,
         iconColor: iconColor,
       );
-      // 余额胶囊：固定显示在金额下方；账户标签在右侧时与之并排
-      // 借贷（credit/debt）条目：未结清（待收/待还，paid=true）时显示
-      // 「结清后的账户余额」，已结清（paid=false）后不再显示
+      // Balance capsule: always shown below the amount; shown alongside it when the account tag is on the right
+      // Loan (credit/debt) entries: shown while unsettled (pending collection/repayment, paid=true)
+      // the "account balance after settlement"; no longer shown once settled (paid=false)
       Widget walletBalanceAfterTransactionTag;
       if (showWalletBalanceAfterTransaction == false) {
         walletBalanceAfterTransactionTag = SizedBox.shrink();
@@ -616,7 +616,7 @@ class TransactionEntry extends StatelessWidget {
                           alignment: WrapAlignment.end,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            // 账户标签在右侧时，与余额胶囊并排
+                            // When the account tag is on the right, show it alongside the balance capsule
                             if (showAccountLabel)
                               AccountLabelTag(transaction: transaction),
                             walletBalanceAfterTransactionTag,
@@ -878,11 +878,11 @@ class CollapseFutureTransactions extends StatelessWidget {
 }
 
 void toggleFutureTransactionsSection(String? listID) {
-  // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+  // Create a new copy of the Map, modify it, then assign it to value so that ValueNotifier detects the change
   Map<String, bool> newCollapsedFutureID = Map.from(globalCollapsedFutureID.value);
   newCollapsedFutureID[listID ?? "0"] = !(newCollapsedFutureID[listID ?? "0"] ?? false);
   
-  // 修改value属性，ValueNotifier会自动触发notifyListeners
+  // Modify the value property; ValueNotifier triggers notifyListeners automatically
   globalCollapsedFutureID.value = newCollapsedFutureID;
   
   sharedPreferences.setString(
@@ -890,15 +890,15 @@ void toggleFutureTransactionsSection(String? listID) {
 }
 
 void flashTransaction(String transactionPk, {int flashCount = 5}) {
-  // 创建一个新的实例，设置所有需要的属性
-  // 这样ValueNotifier才会检测到变化并自动触发notifyListeners
+  // Create a new instance with all required properties set
+  // This way ValueNotifier detects the change and triggers notifyListeners automatically
   RecentlyAddedTransactionInfo newInfo = RecentlyAddedTransactionInfo(
     transactionPk,
     true, // shouldAnimate
   );
-  // 直接修改实例属性
+  // Modify the instance properties directly
   newInfo.loopCount = flashCount;
-  // 赋值给value，触发通知
+  // Assign to value to trigger notification
   recentlyAddedTransactionInfo.value = newInfo;
 }
 

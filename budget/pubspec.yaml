@@ -70,7 +70,7 @@ dependencies:
   flutter_lazy_indexed_stack: ^0.0.6 
   app_settings: ^5.1.1
   provider: ^6.1.2
-  # 移除in_app_review依赖
+  # Removed in_app_review dependency
   flutter_timezone: ^1.0.8
   device_preview: ^1.1.1 
   scrollable_positioned_list: ^0.3.8
@@ -94,16 +94,16 @@ dependencies:
 # dart run flutter_launcher_icons
 flutter_icons:
   android: true
-  ios: true
+  ios: false
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/icon/icon.png"
+  adaptive_icon_background: "#5B3FE0"
+  adaptive_icon_foreground: "assets/icon/icon-foreground.png"
   adaptive_icon_foreground_inset: 22.0
   min_sdk_android: 21
   web:
     generate: true
     image_path: "assets/icon/icon-web.png"
-    background_color: "#ffffff"
+    background_color: "#5B3FE0"
     theme_color: "#5f85c2"
 
 dev_dependencies:

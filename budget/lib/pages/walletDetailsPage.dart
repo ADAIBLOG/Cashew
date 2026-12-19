@@ -1215,14 +1215,14 @@ class WalletDetailsPageState extends State<WalletDetailsPage>
         if (didPop) return;
         
         if ((globalSelectedID.value[listID] ?? []).length > 0) {
-          // 创建一个新的Map副本，修改后再赋值给value，这样ValueNotifier才会检测到变化
+          // Create a new Map copy, modify it, then assign it to value so ValueNotifier detects the change
           Map<String, List<String>> newSelectedID = Map.from(globalSelectedID.value);
           newSelectedID[listID] = [];
           
-          // 修改value属性，ValueNotifier会自动触发notifyListeners
+          // Modify the value property; ValueNotifier triggers notifyListeners automatically
           globalSelectedID.value = newSelectedID;
         } else {
-          // 允许返回
+          // Allow pop
           navigatorKey.currentState?.pop();
         }
       },

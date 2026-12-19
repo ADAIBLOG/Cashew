@@ -16,7 +16,7 @@ import 'package:provider/provider.dart';
 import 'package:budget/pages/addWalletPage.dart';
 import "package:budget/struct/throttler.dart";
 
-// 扩展DateTime类，添加startOfDay和endOfDay方法
+// Extend the DateTime class, adding startOfDay and endOfDay methods
 extension DateTimeExtensions on DateTime {
   DateTime startOfDay() {
     return DateTime(year, month, day, 0, 0, 0, 0, 0);
@@ -152,7 +152,7 @@ Future updateWidgetColorsAndText(BuildContext context) async {
             ? getDarkTheme()
             : Theme.of(context);
 
-    // 获取用户设置的强调色
+    // Get the accent color set by the user
     Color accentColor = getSettingConstants(appStateSettings)["accentColor"];
 
     await HomeWidget.saveWidgetData<String>('netWorthTitle', "net-worth".tr());

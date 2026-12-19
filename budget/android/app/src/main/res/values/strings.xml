@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cashew</string>
+    <string name="app_name">Kashew</string>
     <string name="widget_add_income">Add Income</string>
     <string name="widget_transfer">Transfer</string>
     <string name="widget_net_worth_plus">Net Worth (Wide)</string>
@@ -10,4 +10,12 @@
     <string name="widget_monthly_income">Monthly Income</string>
     <string name="widget_daily_income">Daily Income</string>
     <string name="widget_add_expense">Add Expense</string>
+    <string name="widget_month_expense_title">Month %1$d Expenses</string>
+    <string name="widget_month_income_title">Month %1$d Income</string>
+    <string name="scanner_channel_name">Transaction notification detection</string>
+    <string name="scanner_channel_description">Keeps the transaction notification detection service running</string>
+    <string name="scanner_running">Detecting transaction notifications</string>
+    <string name="scanner_detected_title">Transaction detected</string>
+    <string name="scanner_detected_text">Found a transaction of %1$s. Tap to add it.</string>
+    <string name="scanner_scan_channel_description">Scan notifications for transactions</string>
 </resources>

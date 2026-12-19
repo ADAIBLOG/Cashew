@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">岁计</string>
+    <string name="app_name">Kashew</string>
     <string name="widget_add_income">添加收入</string>
     <string name="widget_transfer">转账</string>
     <string name="widget_net_worth_plus">净资产（宽版）</string>
@@ -10,4 +10,12 @@
     <string name="widget_monthly_income">当月收入</string>
     <string name="widget_daily_income">当日收入</string>
     <string name="widget_add_expense">添加支出</string>
+    <string name="widget_month_expense_title">%1$d月支出</string>
+    <string name="widget_month_income_title">%1$d月收入</string>
+    <string name="scanner_channel_name">交易通知检测</string>
+    <string name="scanner_channel_description">保持交易通知检测服务常驻运行</string>
+    <string name="scanner_running">正在检测交易通知</string>
+    <string name="scanner_detected_title">检测到交易信息</string>
+    <string name="scanner_detected_text">发现一笔金额为%1$s的交易，点击添加</string>
+    <string name="scanner_scan_channel_description">通知扫描交易</string>
 </resources>

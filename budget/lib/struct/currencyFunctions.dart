@@ -12,8 +12,8 @@ loadCurrencyJSON() async {
 }
 
 Future<bool> getExchangeRates() async {
-  print("获取汇率功能已被禁用，使用缓存汇率数据");
-  // 禁用网络请求，直接返回true
+  print("Exchange rate fetching is disabled, using cached exchange rate data");
+  // Network requests are disabled, return true immediately
   return true;
 }
 
