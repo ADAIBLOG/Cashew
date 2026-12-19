@@ -26,6 +26,12 @@ def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+} else if (System.getenv('KEYSTORE_PATH')) {
+    // CI: signing values come from environment variables, no key.properties file needed
+    keystoreProperties['storeFile'] = System.getenv('KEYSTORE_PATH')
+    keystoreProperties['storePassword'] = System.getenv('STORE_PASSWORD')
+    keystoreProperties['keyPassword'] = System.getenv('KEY_PASSWORD')
+    keystoreProperties['keyAlias'] = System.getenv('KEY_ALIAS')
 }
 
 android {
