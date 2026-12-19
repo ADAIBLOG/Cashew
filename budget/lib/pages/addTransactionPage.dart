@@ -1836,6 +1836,11 @@ class _AddTransactionPageState extends State<AddTransactionPage>
     bool enableBalanceTransferTab = widget.transaction == null &&
         Provider.of<AllWallets>(context).indexedByPk.keys.length > 1;
 
+    // Only offer Refund for plain transactions
+    bool showRefundTab = isAddedToLoanObjective == false &&
+        selectedCategory?.categoryPk != "0" &&
+        (selectedType == null || selectedType == TransactionSpecialType.refund);
+
     Widget transactionAmountAndCategoryHeader = AnimatedContainer(
       curve: Curves.easeInOut,
       duration: Duration(milliseconds: 300),
@@ -1855,11 +1860,28 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                 setState(() {});
               }
             },
-            child: IntrinsicHeight(
+            // Expense | Income | Refund | Transfer share one row that scrolls
+            // horizontally when the tabs don't fit the screen width
+            child: LayoutBuilder(builder: (context, constraints) {
+              final bool transferVisible =
+                  appStateSettings["showTransactionsBalanceTransferTab"] ==
+                          true &&
+                      enableBalanceTransferTab;
+              final int tabCount = showRefundTab ? 3 : 2;
+              final double minContentWidth =
+                  (tabCount + (transferVisible ? 1 : 0)) * 110.0;
+              final double contentWidth = constraints.maxWidth > minContentWidth
+                  ? constraints.maxWidth
+                  : minContentWidth;
+              return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+              width: contentWidth,
+              child: IntrinsicHeight(
               child: Row(
                 children: [
                   Flexible(
-                    flex: 2,
+                    flex: tabCount,
                     child: StreamBuilder<List<Objective>>(stream: _loanObjectivesStream, builder: (context, snapshot) {
                       String incomeLabel = "collected".tr();
                       String expenseLabel = "paid".tr();
@@ -1900,12 +1922,6 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                         }
                       }
                       
-                      // Only offer Refund for plain transactions
-                      bool showRefundTab = isAddedToLoanObjective == false &&
-                          selectedCategory?.categoryPk != "0" &&
-                          (selectedType == null ||
-                              selectedType == TransactionSpecialType.refund);
-
                       return IncomeExpenseTabSelector(
                         // The tab controller length depends on this, so rebuild when it changes
                         key: ValueKey(showRefundTab),
@@ -1980,7 +1996,10 @@ class _AddTransactionPageState extends State<AddTransactionPage>
                     ),
                 ],
               ),
-            ),
+              ),
+              ),
+              );
+            }),
           ),
           Row(
             children: [
